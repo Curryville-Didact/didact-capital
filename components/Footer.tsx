@@ -37,11 +37,22 @@ export function Footer() {
           </p>
         </div>
 
-        <div className="mt-8 flex flex-col gap-2 border-t border-white/10 pt-6 text-sm text-sand-300 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-8 flex flex-col gap-3 border-t border-white/10 pt-6 text-sm text-sand-300 sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} Didact Capital</p>
-          <a href="/#get-funding" className="font-semibold text-sand-100 hover:text-white">
-            Check your funding options
-          </a>
+          <nav aria-label="Footer" className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-6 sm:gap-y-2">
+            <a href="/#get-funding" className="font-semibold text-sand-100 hover:text-white">
+              Check your funding options
+            </a>
+            <a href="/privacy" className="font-semibold text-sand-100 hover:text-white">
+              Privacy Policy
+            </a>
+            <a href="/terms" className="font-semibold text-sand-100 hover:text-white">
+              Terms of Service
+            </a>
+            <a href="/blog" className="font-semibold text-sand-100 hover:text-white">
+              Blog
+            </a>
+          </nav>
         </div>
       </div>
     </footer>

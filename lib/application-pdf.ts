@@ -59,6 +59,17 @@ export async function buildApplicationPdf(application: ApplicationInput, applica
   page.drawRectangle({ x: 40, y: y - imageHeight - 6, width: imageWidth + 12, height: imageHeight + 8, borderColor: rgb(0.8, 0.78, 0.72), borderWidth: 0.6 });
   page.drawImage(png, { x: 46, y: y - imageHeight - 2, width: imageWidth, height: imageHeight });
   y = y - imageHeight - 20;
+  y = drawWrapped(
+    page,
+    "By submitting this application, you authorize Didact Capital to share your application and any supporting documents with capital providers you approve. You understand that those capital providers — not Didact Capital — may obtain credit reports, bank statements, or other information as part of their underwriting. You confirm you have read and agree to the Privacy Policy and Terms of Service.",
+    40,
+    y,
+    regular,
+    9,
+    ink,
+    532,
+  );
+  y -= 6;
   y = drawText(page, "I certify the information provided is true and correct.", 40, y, regular, 9, ink);
   y = drawText(page, `Submitted ${submittedAt.toISOString()}`, 40, y - 2, regular, 9, mute);
 
@@ -107,6 +118,23 @@ function rows(page: PDFPage, font: PDFFont, y: number, pairs: Array<[string, str
 function drawText(page: PDFPage, text: string, x: number, y: number, font: PDFFont, size: number, color: ReturnType<typeof rgb>) {
   page.drawText(text, { x, y, size, font, color });
   return y - (size + 6);
+}
+
+function drawWrapped(
+  page: PDFPage,
+  text: string,
+  x: number,
+  y: number,
+  font: PDFFont,
+  size: number,
+  color: ReturnType<typeof rgb>,
+  maxWidth: number,
+) {
+  const lines = wrap(text, font, size, maxWidth);
+  lines.forEach((line, index) => {
+    page.drawText(line, { x, y: y - index * (size + 3), size, font, color });
+  });
+  return y - lines.length * (size + 3);
 }
 
 function wrap(text: string, font: PDFFont, size: number, maxWidth: number) {

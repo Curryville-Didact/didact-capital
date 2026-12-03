@@ -20,6 +20,7 @@ import {
   useOfFundsOptions,
   type StatementFile,
 } from "@/lib/application-schema";
+import { sanitizeSource } from "@/lib/source";
 
 const STORAGE_KEY = "didact-apply-draft";
 
@@ -93,7 +94,10 @@ export function ApplyForm() {
   const [pdfUrl, setPdfUrl] = useState("");
   const [pdfNote, setPdfNote] = useState("");
   const [certified, setCertified] = useState(false);
+  const [agreePrivacy, setAgreePrivacy] = useState(false);
+  const [agreeTerms, setAgreeTerms] = useState(false);
   const [signature, setSignature] = useState("");
+  const [sourceValue, setSourceValue] = useState("organic");
   const signatureRef = useRef<SignatureCanvas>(null);
 
   useEffect(() => {
@@ -108,6 +112,7 @@ export function ApplyForm() {
       localStorage.removeItem(STORAGE_KEY);
     }
     setReady(true);
+    setSourceValue(sanitizeSource(new URLSearchParams(window.location.search).get("source")));
   }, []);
 
   useEffect(() => {
@@ -232,6 +237,11 @@ export function ApplyForm() {
   };
 
   const submit = async () => {
+    if (!agreePrivacy || !agreeTerms) {
+      setFormError("Please agree to the Privacy Policy and Terms of Service to continue.");
+      return;
+    }
+
     const parsed = {
       ...draft,
       ssn,
@@ -271,6 +281,7 @@ export function ApplyForm() {
           useOfFunds: plainDashes(draft.useOfFunds),
           howSoon: plainDashes(draft.howSoon),
           ownershipPercentage: result.success ? result.data.ownershipPercentage : Number(String(draft.ownershipPercentage).replace(/%/g, "")),
+          source: sourceValue,
         }),
       });
       const payload = (await response.json()) as {
@@ -321,6 +332,7 @@ export function ApplyForm() {
 
   return (
     <section className="mx-auto max-w-3xl px-5 py-10 sm:px-8 sm:py-14">
+      <input type="hidden" name="source" value={sourceValue} />
       <p className="text-sm font-semibold uppercase tracking-[0.16em] text-gold-600">Financing application</p>
       <h1 className="mt-3 font-serif text-3xl font-semibold tracking-tight text-navy-900 sm:text-4xl">
         Tell us about the business
@@ -568,6 +580,28 @@ export function ApplyForm() {
               )}
             </section>
             <p className="mt-4 text-sm leading-relaxed text-mute">
+              We never share your information with a capital provider until you approve the introduction. By submitting
+              this form, you agree to our{" "}
+              <a
+                href="/privacy"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-navy-800 underline decoration-gold-500/70 underline-offset-4"
+              >
+                Privacy Policy
+              </a>{" "}
+              and{" "}
+              <a
+                href="/terms"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-navy-800 underline decoration-gold-500/70 underline-offset-4"
+              >
+                Terms of Service
+              </a>
+              , including consent to receive calls and texts about your request.
+            </p>
+            <p className="mt-3 text-sm leading-relaxed text-mute">
               Your information is used solely to match you with financing options. Didact Capital is not a lender.
             </p>
           </div>
@@ -577,6 +611,61 @@ export function ApplyForm() {
           <p className="mt-4 text-sm text-red-700" role="alert">
             {formError}
           </p>
+        ) : null}
+
+        {step === 5 ? (
+          <div className="mt-6 space-y-3">
+            <p className="text-sm leading-relaxed text-navy-900">
+              By submitting this application, you authorize Didact Capital to share your application and any supporting
+              documents with capital providers you approve. You understand that those capital providers — not Didact
+              Capital — may obtain credit reports, bank statements, or other information as part of their underwriting.
+              You confirm you have read and agree to the Privacy Policy and Terms of Service.
+            </p>
+            <label className="flex items-start gap-3 text-sm leading-relaxed text-navy-900">
+              <input
+                type="checkbox"
+                className="mt-1 h-4 w-4 accent-navy-900"
+                checked={agreePrivacy}
+                onChange={(event) => {
+                  setAgreePrivacy(event.target.checked);
+                  setFormError("");
+                }}
+              />
+              <span>
+                I agree to the{" "}
+                <a
+                  href="/privacy"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold underline decoration-gold-500/70 underline-offset-4"
+                >
+                  Privacy Policy
+                </a>
+              </span>
+            </label>
+            <label className="flex items-start gap-3 text-sm leading-relaxed text-navy-900">
+              <input
+                type="checkbox"
+                className="mt-1 h-4 w-4 accent-navy-900"
+                checked={agreeTerms}
+                onChange={(event) => {
+                  setAgreeTerms(event.target.checked);
+                  setFormError("");
+                }}
+              />
+              <span>
+                I agree to the{" "}
+                <a
+                  href="/terms"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold underline decoration-gold-500/70 underline-offset-4"
+                >
+                  Terms of Service
+                </a>
+              </span>
+            </label>
+          </div>
         ) : null}
 
         <div className="mt-6 flex items-center justify-between gap-3">
@@ -590,7 +679,12 @@ export function ApplyForm() {
               Continue
             </button>
           ) : (
-            <button type="button" className="btn-navy w-auto px-5" onClick={() => void submit()} disabled={submitting}>
+            <button
+              type="button"
+              className="btn-navy w-auto px-5"
+              onClick={() => void submit()}
+              disabled={submitting || !agreePrivacy || !agreeTerms}
+            >
               {submitting ? (
                 <span className="inline-flex items-center gap-2">
                   <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white" aria-hidden="true" />

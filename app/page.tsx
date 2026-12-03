@@ -5,7 +5,6 @@ import { HowItWorks } from "@/components/HowItWorks";
 import { Industries } from "@/components/Industries";
 import { MobileFundingBar } from "@/components/MobileFundingBar";
 import { Problem } from "@/components/Problem";
-import { SocialProof } from "@/components/SocialProof";
 
 export default function HomePage() {
   return (
@@ -15,7 +14,6 @@ export default function HomePage() {
         <Hero />
         <Problem />
         <HowItWorks />
-        <SocialProof />
         <Industries />
       </main>
       <Footer />

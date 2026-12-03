@@ -11,6 +11,7 @@ import { buildApplicationPdf } from "@/lib/application-pdf";
 import { notifyNewApplication } from "@/lib/application-email";
 import { clientIp, rateLimit } from "@/lib/rate-limit";
 import { encryptSsn } from "@/lib/ssn-crypto";
+import { sanitizeSource } from "@/lib/source";
 
 export const runtime = "nodejs";
 
@@ -102,6 +103,7 @@ export async function POST(request: Request) {
     Lender: "Unassigned",
     Notes: notes,
     "Created At": new Date().toISOString(),
+    Source: sanitizeSource(application.source),
   };
 
   const payloadFields = fields as Record<string, unknown>;
