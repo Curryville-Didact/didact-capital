@@ -4,6 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useEffect, useRef, useState } from "react";
 import { useForm, type UseFormRegisterReturn } from "react-hook-form";
 import { contactEmail } from "@/lib/contact";
+import { sanitizeSource } from "@/lib/source";
 import {
   amountOptions,
   emptyLead,
@@ -20,6 +21,7 @@ const inputClass = (invalid: boolean) =>
 export function LeadForm() {
   const [submitted, setSubmitted] = useState(false);
   const [formError, setFormError] = useState("");
+  const [sourceValue, setSourceValue] = useState("organic");
   const successRef = useRef<HTMLHeadingElement>(null);
 
   const {
@@ -32,6 +34,10 @@ export function LeadForm() {
     defaultValues: emptyLead,
     mode: "onBlur",
   });
+
+  useEffect(() => {
+    setSourceValue(sanitizeSource(new URLSearchParams(window.location.search).get("source")));
+  }, []);
 
   useEffect(() => {
     const onPageShow = (event: PageTransitionEvent) => {
@@ -57,7 +63,7 @@ export function LeadForm() {
       const response = await fetch("/api/submit-lead", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...rest, howSoon: timing }),
+        body: JSON.stringify({ ...rest, howSoon: timing, source: sourceValue }),
       });
 
       if (!response.ok) {
@@ -114,6 +120,7 @@ export function LeadForm() {
             </p>
 
             <form className="relative mt-5" onSubmit={handleSubmit(onSubmit)} noValidate>
+              <input type="hidden" name="source" value={sourceValue} />
               <div className="grid gap-4 sm:grid-cols-2">
                 <Field label="Full name" error={errors.fullName?.message} id="fullName">
                   <input

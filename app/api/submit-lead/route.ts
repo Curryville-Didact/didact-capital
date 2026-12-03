@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { amountOptions, revenueOptions, timingOptions } from "@/lib/lead-schema";
+import { sanitizeSource } from "@/lib/source";
 
 export const runtime = "nodejs";
 
@@ -15,6 +16,7 @@ const submitLeadSchema = z.object({
   howSoon: z.enum(timingOptions),
   useOfFunds: z.string().trim().min(1),
   companyWebsite: z.string().optional(),
+  source: z.unknown().optional().transform((value) => sanitizeSource(value)),
 });
 
 const friendlyError = "We couldn't submit that. Try again in a moment.";
@@ -59,7 +61,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false, message: friendlyError }, { status: 400 });
   }
 
-  const { companyWebsite, ...lead } = parsed.data;
+  const { companyWebsite, source, ...lead } = parsed.data;
 
   if (companyWebsite?.trim()) {
     return NextResponse.json({ ok: true });
@@ -97,7 +99,7 @@ export async function POST(request: Request) {
               "How Soon": lead.howSoon,
               "Use of Funds": lead.useOfFunds,
               Status: "New",
-              Source: "Website Form",
+              Source: source,
             },
           },
         ],

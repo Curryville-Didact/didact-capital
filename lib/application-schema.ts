@@ -1,6 +1,5 @@
 import { z } from "zod";
 import { industryOptions } from "@/lib/lead-schema";
-import { sanitizeSource } from "@/lib/source";
 
 export const entityTypes = ["LLC", "Corp", "Sole Prop", "Partnership"] as const;
 
@@ -171,7 +170,6 @@ export const submitApplicationSchema = businessStepSchema
     certified: z.literal(true, {
       errorMap: () => ({ message: "Certify that the information is true and correct." }),
     }),
-    source: z.unknown().optional().transform((value) => sanitizeSource(value)),
   });
 
 export type BusinessStep = z.infer<typeof businessStepSchema>;

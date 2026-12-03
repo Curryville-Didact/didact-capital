@@ -20,8 +20,6 @@ import {
   useOfFundsOptions,
   type StatementFile,
 } from "@/lib/application-schema";
-import { sanitizeSource } from "@/lib/source";
-
 const STORAGE_KEY = "didact-apply-draft";
 
 const steps = ["Business", "Owner", "Funding", "Statements", "Signature", "Review"] as const;
@@ -97,7 +95,6 @@ export function ApplyForm() {
   const [agreePrivacy, setAgreePrivacy] = useState(false);
   const [agreeTerms, setAgreeTerms] = useState(false);
   const [signature, setSignature] = useState("");
-  const [sourceValue, setSourceValue] = useState("organic");
   const signatureRef = useRef<SignatureCanvas>(null);
 
   useEffect(() => {
@@ -112,7 +109,6 @@ export function ApplyForm() {
       localStorage.removeItem(STORAGE_KEY);
     }
     setReady(true);
-    setSourceValue(sanitizeSource(new URLSearchParams(window.location.search).get("source")));
   }, []);
 
   useEffect(() => {
@@ -281,7 +277,6 @@ export function ApplyForm() {
           useOfFunds: plainDashes(draft.useOfFunds),
           howSoon: plainDashes(draft.howSoon),
           ownershipPercentage: result.success ? result.data.ownershipPercentage : Number(String(draft.ownershipPercentage).replace(/%/g, "")),
-          source: sourceValue,
         }),
       });
       const payload = (await response.json()) as {
@@ -332,7 +327,6 @@ export function ApplyForm() {
 
   return (
     <section className="mx-auto max-w-3xl px-5 py-10 sm:px-8 sm:py-14">
-      <input type="hidden" name="source" value={sourceValue} />
       <p className="text-sm font-semibold uppercase tracking-[0.16em] text-gold-600">Financing application</p>
       <h1 className="mt-3 font-serif text-3xl font-semibold tracking-tight text-navy-900 sm:text-4xl">
         Tell us about the business
