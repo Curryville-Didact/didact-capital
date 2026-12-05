@@ -74,7 +74,7 @@ export async function POST(request: Request) {
 
   const url = `https://api.airtable.com/v0/${encodeURIComponent(baseId)}/${encodeURIComponent(tableName)}`;
   const carriedSource = await sourceForApplicationRecord(apiKey, baseId, tableName, application.email);
-  const fields: Record<string, string> = {
+  const fields: Record<string, string | boolean> = {
     "Application ID": id,
     "Full Name": application.ownerName,
     "Business Name": application.legalBusinessName,
@@ -82,6 +82,8 @@ export async function POST(request: Request) {
     Phone: application.phone,
     "Entity Type": plainDashes(application.entityType),
     EIN: application.ein,
+    "MC Number": application.mcNumber,
+    "DOT Number": application.dotNumber,
     "Business Start Date": application.businessStartDate,
     Industry: plainDashes(application.industry),
     "Business Address": formatAddress(
@@ -105,6 +107,8 @@ export async function POST(request: Request) {
     Notes: notes,
     "Created At": new Date().toISOString(),
     ...(carriedSource ? { Source: carriedSource } : {}),
+    ...additionalOwnerFields("Owner Two", application.ownerTwoName, application.ownerTwoTitle, application.ownerTwoOwnershipPercentage, application.ownerTwoPhone, application.ownerTwoAuthorizedSigner),
+    ...additionalOwnerFields("Owner Three", application.ownerThreeName, application.ownerThreeTitle, application.ownerThreeOwnershipPercentage, application.ownerThreePhone, application.ownerThreeAuthorizedSigner),
   };
 
   const payloadFields = fields as Record<string, unknown>;
@@ -135,6 +139,8 @@ export async function POST(request: Request) {
 
     const created = (await airtable.json()) as { records?: Array<{ id?: string }> };
     const recordId = created.records?.[0]?.id;
+
+    await saveLeadCarrierNumbers(apiKey, baseId, application);
 
     try {
       const submittedAt = new Date();
@@ -187,6 +193,91 @@ export async function POST(request: Request) {
   } catch (error) {
     console.error("Application submission error", id, error instanceof Error ? error.name : "Error");
     return NextResponse.json({ ok: false, message: friendlyError }, { status: 502 });
+  }
+}
+
+function additionalOwnerFields(
+  label: "Owner Two" | "Owner Three",
+  name: string,
+  title: string,
+  ownershipPercentage: string,
+  phone: string,
+  authorizedSigner: boolean,
+) {
+  if (!name.trim()) return {};
+  return {
+    [`${label} Name`]: name.trim(),
+    [`${label} Title`]: title,
+    [`${label} Ownership Percentage`]: ownershipPercentage,
+    [`${label} Authorized Signer`]: authorizedSigner,
+    ...(phone.trim() ? { [`${label} Phone`]: phone.trim() } : {}),
+  };
+}
+
+async function saveLeadCarrierNumbers(
+  apiKey: string,
+  baseId: string,
+  application: { email: string; ownerName: string; legalBusinessName: string; phone: string; industry: string; mcNumber: string; dotNumber: string },
+) {
+  const leadsTable = process.env.AIRTABLE_TABLE_NAME?.trim();
+  if (!leadsTable) return;
+
+  const headers = {
+    Authorization: `Bearer ${apiKey}`,
+    "Content-Type": "application/json",
+  };
+  const tableUrl = `https://api.airtable.com/v0/${encodeURIComponent(baseId)}/${encodeURIComponent(leadsTable)}`;
+  const carrierFields = {
+    "MC Number": application.mcNumber,
+    "DOT Number": application.dotNumber,
+  };
+
+  try {
+    const params = new URLSearchParams();
+    params.set("filterByFormula", `LOWER({Email})=LOWER("${application.email.replace(/\\/g, "\\\\").replace(/"/g, '\\"')}")`);
+    params.set("maxRecords", "1");
+    params.set("sort[0][field]", "Submitted At");
+    params.set("sort[0][direction]", "desc");
+    const existing = await fetch(`${tableUrl}?${params}`, { headers });
+    if (!existing.ok) {
+      console.error("Lead carrier numbers were not saved", existing.status);
+      return;
+    }
+
+    const data = (await existing.json()) as { records?: Array<{ id?: string }> };
+    const recordId = data.records?.[0]?.id;
+    const response = recordId
+      ? await fetch(`${tableUrl}/${encodeURIComponent(recordId)}`, {
+          method: "PATCH",
+          headers,
+          body: JSON.stringify({ fields: carrierFields }),
+        })
+      : await fetch(tableUrl, {
+          method: "POST",
+          headers,
+          body: JSON.stringify({
+            records: [
+              {
+                fields: {
+                  "Full Name": application.ownerName,
+                  "Business Name": application.legalBusinessName,
+                  Email: application.email,
+                  Phone: application.phone,
+                  Industry: plainDashes(application.industry),
+                  Status: "New",
+                  Source: "Apply form",
+                  ...carrierFields,
+                },
+              },
+            ],
+          }),
+        });
+
+    if (!response.ok) {
+      console.error("Lead carrier numbers were not saved", response.status);
+    }
+  } catch (error) {
+    console.error("Lead carrier numbers were not saved", error instanceof Error ? error.name : "Error");
   }
 }
 

@@ -8,10 +8,12 @@ import {
   MAX_STATEMENTS,
   MIN_STATEMENTS,
   amountNeededOptions,
+  additionalOwnerFieldErrors,
   businessStepSchema,
   creditScoreRanges,
   entityTypes,
   howSoonOptions,
+  ownerTitles,
   fieldErrors,
   fundingStepSchema,
   ownerStepSchema,
@@ -29,6 +31,8 @@ type Draft = {
   dba: string;
   entityType: string;
   ein: string;
+  mcNumber: string;
+  dotNumber: string;
   businessStartDate: string;
   industry: string;
   street: string;
@@ -44,6 +48,16 @@ type Draft = {
   homeState: string;
   homePostalCode: string;
   ownershipPercentage: string;
+  ownerTwoName: string;
+  ownerTwoTitle: string;
+  ownerTwoOwnershipPercentage: string;
+  ownerTwoPhone: string;
+  ownerTwoAuthorizedSigner: boolean;
+  ownerThreeName: string;
+  ownerThreeTitle: string;
+  ownerThreeOwnershipPercentage: string;
+  ownerThreePhone: string;
+  ownerThreeAuthorizedSigner: boolean;
   creditScoreRange: string;
   amountNeeded: string;
   useOfFunds: string;
@@ -51,11 +65,15 @@ type Draft = {
   statements: StatementFile[];
 };
 
+type DraftTextKey = { [Key in keyof Draft]: Draft[Key] extends string ? Key : never }[keyof Draft];
+
 const emptyDraft: Draft = {
   legalBusinessName: "",
   dba: "",
   entityType: "",
   ein: "",
+  mcNumber: "",
+  dotNumber: "",
   businessStartDate: "",
   industry: "",
   street: "",
@@ -71,6 +89,16 @@ const emptyDraft: Draft = {
   homeState: "",
   homePostalCode: "",
   ownershipPercentage: "",
+  ownerTwoName: "",
+  ownerTwoTitle: "",
+  ownerTwoOwnershipPercentage: "",
+  ownerTwoPhone: "",
+  ownerTwoAuthorizedSigner: false,
+  ownerThreeName: "",
+  ownerThreeTitle: "",
+  ownerThreeOwnershipPercentage: "",
+  ownerThreePhone: "",
+  ownerThreeAuthorizedSigner: false,
   creditScoreRange: "",
   amountNeeded: "",
   useOfFunds: "",
@@ -121,7 +149,17 @@ export function ApplyForm() {
     void signatureRef.current.fromDataURL(signature);
   }, [step, signature]);
 
-  const update = (key: keyof Draft, value: string) => {
+  const update = (key: DraftTextKey, value: string) => {
+    setDraft((current) => ({ ...current, [key]: value }));
+    setErrors((current) => {
+      if (!current[key]) return current;
+      const next = { ...current };
+      delete next[key];
+      return next;
+    });
+  };
+
+  const updateSigner = (key: "ownerTwoAuthorizedSigner" | "ownerThreeAuthorizedSigner", value: boolean) => {
     setDraft((current) => ({ ...current, [key]: value }));
     setErrors((current) => {
       if (!current[key]) return current;
@@ -162,9 +200,10 @@ export function ApplyForm() {
     }
 
     const result = validateStep();
-    if (!result.success) {
-      const messages = fieldErrors(result.error);
-      const formMessage = result.error.flatten().formErrors[0];
+    if (!result.success || (step === 1 && Object.keys(additionalOwnerFieldErrors({ ...draft, ssn })).length)) {
+      const messages = result.success ? {} : fieldErrors(result.error);
+      Object.assign(messages, step === 1 ? additionalOwnerFieldErrors({ ...draft, ssn }) : {});
+      const formMessage = result.success ? "" : result.error.flatten().formErrors[0];
       if (formMessage) messages.statements = formMessage;
       setErrors(messages);
       return;
@@ -251,6 +290,7 @@ export function ApplyForm() {
     const nextErrors = {
       ...(business.success ? {} : fieldErrors(business.error)),
       ...(result.success ? {} : fieldErrors(result.error)),
+      ...additionalOwnerFieldErrors(parsed),
       ...(funding.success ? {} : fieldErrors(funding.error)),
       ...(files.success ? {} : { statements: files.error.issues[0]?.message ?? "Add your statements." }),
       ...(signature.startsWith("data:image/png;base64,") ? {} : { signature: "Draw your signature." }),
@@ -370,6 +410,12 @@ export function ApplyForm() {
             <Field label="EIN" id="ein" error={errors.ein}>
               <input id="ein" className={inputClass(errors.ein)} value={draft.ein} onChange={(event) => update("ein", event.target.value)} inputMode="numeric" autoComplete="off" placeholder="12-3456789" />
             </Field>
+            <Field label="MC number" id="mcNumber" error={errors.mcNumber}>
+              <input id="mcNumber" className={inputClass(errors.mcNumber)} value={draft.mcNumber} onChange={(event) => update("mcNumber", event.target.value)} autoComplete="off" />
+            </Field>
+            <Field label="DOT number" id="dotNumber" error={errors.dotNumber}>
+              <input id="dotNumber" className={inputClass(errors.dotNumber)} value={draft.dotNumber} onChange={(event) => update("dotNumber", event.target.value)} autoComplete="off" />
+            </Field>
             <Field label="Business start date" id="businessStartDate" error={errors.businessStartDate}>
               <input id="businessStartDate" type="date" className={inputClass(errors.businessStartDate)} value={draft.businessStartDate} onChange={(event) => update("businessStartDate", event.target.value)} />
             </Field>
@@ -432,6 +478,38 @@ export function ApplyForm() {
                 <input id="homePostalCode" className={inputClass(errors.homePostalCode)} value={draft.homePostalCode} onChange={(event) => update("homePostalCode", event.target.value)} inputMode="numeric" />
               </Field>
             </div>
+            <AdditionalOwner
+              title="Second owner"
+              nameId="ownerTwoName"
+              titleId="ownerTwoTitle"
+              percentageId="ownerTwoOwnershipPercentage"
+              phoneId="ownerTwoPhone"
+              signerId="ownerTwoAuthorizedSigner"
+              name={draft.ownerTwoName}
+              ownerTitle={draft.ownerTwoTitle}
+              percentage={draft.ownerTwoOwnershipPercentage}
+              phone={draft.ownerTwoPhone}
+              authorizedSigner={draft.ownerTwoAuthorizedSigner}
+              errors={errors}
+              onText={update}
+              onSigner={(value) => updateSigner("ownerTwoAuthorizedSigner", value)}
+            />
+            <AdditionalOwner
+              title="Third owner"
+              nameId="ownerThreeName"
+              titleId="ownerThreeTitle"
+              percentageId="ownerThreeOwnershipPercentage"
+              phoneId="ownerThreePhone"
+              signerId="ownerThreeAuthorizedSigner"
+              name={draft.ownerThreeName}
+              ownerTitle={draft.ownerThreeTitle}
+              percentage={draft.ownerThreeOwnershipPercentage}
+              phone={draft.ownerThreePhone}
+              authorizedSigner={draft.ownerThreeAuthorizedSigner}
+              errors={errors}
+              onText={update}
+              onSigner={(value) => updateSigner("ownerThreeAuthorizedSigner", value)}
+            />
           </div>
         ) : null}
 
@@ -538,6 +616,8 @@ export function ApplyForm() {
               ["DBA", draft.dba || "—"],
               ["Entity", draft.entityType],
               ["EIN", draft.ein],
+              ["MC number", draft.mcNumber],
+              ["DOT number", draft.dotNumber],
               ["Started", draft.businessStartDate],
               ["Industry", draft.industry],
               ["Phone", draft.phone],
@@ -552,6 +632,8 @@ export function ApplyForm() {
               ["Credit score", draft.creditScoreRange],
               ["Home address", `${draft.homeStreet}, ${draft.homeCity}, ${draft.homeState} ${draft.homePostalCode}`],
             ]} />
+            <Review title="Second owner" onEdit={() => goTo(1)} rows={additionalOwnerRows(draft.ownerTwoName, draft.ownerTwoTitle, draft.ownerTwoOwnershipPercentage, draft.ownerTwoPhone, draft.ownerTwoAuthorizedSigner)} />
+            <Review title="Third owner" onEdit={() => goTo(1)} rows={additionalOwnerRows(draft.ownerThreeName, draft.ownerThreeTitle, draft.ownerThreeOwnershipPercentage, draft.ownerThreePhone, draft.ownerThreeAuthorizedSigner)} />
             <Review title="Funding" onEdit={() => goTo(2)} rows={[
               ["Amount", draft.amountNeeded],
               ["Use of funds", draft.useOfFunds],
@@ -714,6 +796,91 @@ function SsnInput({ value, invalid, onChange }: { value: string; invalid: boolea
       value={value}
       onChange={(event) => onChange(formatSsnInput(event.target.value))}
     />
+  );
+}
+
+function additionalOwnerRows(name: string, title: string, percentage: string, phone: string, authorizedSigner: boolean) {
+  if (!name && !title && !percentage && !phone && !authorizedSigner) {
+    return [["Details", "Not provided"]];
+  }
+  return [
+    ["Name", name],
+    ["Title", title],
+    ["Ownership", percentage ? `${percentage}%` : ""],
+    ["Phone", phone || "—"],
+    ["Authorized signer", authorizedSigner ? "Yes" : "No"],
+  ];
+}
+
+function AdditionalOwner({
+  title,
+  nameId,
+  titleId,
+  percentageId,
+  phoneId,
+  signerId,
+  name,
+  ownerTitle,
+  percentage,
+  phone,
+  authorizedSigner,
+  errors,
+  onText,
+  onSigner,
+}: {
+  title: string;
+  nameId: "ownerTwoName" | "ownerThreeName";
+  titleId: "ownerTwoTitle" | "ownerThreeTitle";
+  percentageId: "ownerTwoOwnershipPercentage" | "ownerThreeOwnershipPercentage";
+  phoneId: "ownerTwoPhone" | "ownerThreePhone";
+  signerId: "ownerTwoAuthorizedSigner" | "ownerThreeAuthorizedSigner";
+  name: string;
+  ownerTitle: string;
+  percentage: string;
+  phone: string;
+  authorizedSigner: boolean;
+  errors: Record<string, string>;
+  onText: (key: DraftTextKey, value: string) => void;
+  onSigner: (value: boolean) => void;
+}) {
+  return (
+    <div className="sm:col-span-2 mt-2 border-t border-sand-200 pt-5">
+      <h2 className="font-serif text-xl font-semibold text-navy-900">{title}</h2>
+      <p className="mt-1 text-sm text-mute">Leave this blank if there is no additional owner.</p>
+      <div className="mt-4 grid gap-4 sm:grid-cols-2">
+        <Field label="Full name" id={nameId} error={errors[nameId]} className="sm:col-span-2">
+          <input id={nameId} className={inputClass(errors[nameId])} value={name} onChange={(event) => onText(nameId, event.target.value)} autoComplete="name" />
+        </Field>
+        <Select label="Title" id={titleId} value={ownerTitle} error={errors[titleId]} options={ownerTitles} onChange={(value) => onText(titleId, value)} />
+        <Field label="Ownership percentage" id={percentageId} error={errors[percentageId]}>
+          <input
+            id={percentageId}
+            type="number"
+            min={1}
+            max={100}
+            step={1}
+            inputMode="numeric"
+            className={inputClass(errors[percentageId])}
+            value={percentage}
+            onChange={(event) => onText(percentageId, event.target.value.replace(/[^\d]/g, "").slice(0, 3))}
+          />
+        </Field>
+        <Field label="Phone" id={phoneId} error={errors[phoneId]} hint="Optional." className="sm:col-span-2">
+          <input id={phoneId} type="tel" className={inputClass(errors[phoneId])} value={phone} onChange={(event) => onText(phoneId, event.target.value)} autoComplete="tel" />
+        </Field>
+        <label className="flex items-start gap-3 text-sm leading-relaxed text-navy-900 sm:col-span-2">
+          <input
+            id={signerId}
+            type="checkbox"
+            className="mt-1 h-4 w-4 accent-navy-900"
+            checked={authorizedSigner}
+            onChange={(event) => onSigner(event.target.checked)}
+          />
+          <span>Authorized signer</span>
+        </label>
+        {errors[signerId] ? <p className="text-sm text-red-700 sm:col-span-2">{errors[signerId]}</p> : null}
+      </div>
+    </div>
   );
 }
 

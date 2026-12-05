@@ -25,6 +25,8 @@ export async function buildApplicationPdf(application: ApplicationInput, applica
     ["DBA", application.dba.trim() || "—"],
     ["Entity", application.entityType],
     ["EIN", application.ein],
+    ["MC number", application.mcNumber],
+    ["DOT number", application.dotNumber],
     ["Started", application.businessStartDate],
     ["Industry", plainDashes(application.industry)],
     ["Phone", application.phone],
@@ -40,6 +42,8 @@ export async function buildApplicationPdf(application: ApplicationInput, applica
     ["Ownership", String(application.ownershipPercentage)],
     ["Credit score", plainDashes(application.creditScoreRange)],
     ["Home address", formatAddress(application.homeStreet, application.homeCity, application.homeState, application.homePostalCode)],
+    ["Second owner", additionalOwnerLine(application.ownerTwoName, application.ownerTwoTitle, application.ownerTwoOwnershipPercentage, application.ownerTwoPhone, application.ownerTwoAuthorizedSigner)],
+    ["Third owner", additionalOwnerLine(application.ownerThreeName, application.ownerThreeTitle, application.ownerThreeOwnershipPercentage, application.ownerThreePhone, application.ownerThreeAuthorizedSigner)],
   ]);
 
   y = section(page, "Funding", y - 6, bold);
@@ -86,6 +90,12 @@ export async function buildApplicationPdf(application: ApplicationInput, applica
   pdf.setTitle(`Didact Capital application ${applicationId}`);
   pdf.setAuthor("Didact Capital");
   return pdf.save();
+}
+
+function additionalOwnerLine(name: string, title: string, percentage: string, phone: string, authorizedSigner: boolean) {
+  if (!name.trim()) return "—";
+  const phoneText = phone.trim() ? `, ${phone.trim()}` : "";
+  return `${name.trim()}, ${title}, ${percentage}%${phoneText}, ${authorizedSigner ? "authorized signer" : "not an authorized signer"}`;
 }
 
 function lastFour(ssn: string) {

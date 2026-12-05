@@ -40,6 +40,8 @@ export const howSoonOptions = [
   "Just exploring",
 ] as const;
 
+export const ownerTitles = ["Owner", "Co-Owner"] as const;
+
 export function plainDashes(value: string) {
   return value.replace(/[–—]/g, "-");
 }
@@ -86,6 +88,23 @@ const pastDate = (label: string) =>
     .refine((value) => !Number.isNaN(Date.parse(value)), `Enter a valid ${label}.`)
     .refine((value) => new Date(value) <= new Date(), `${label} cannot be in the future.`);
 
+const carrierNumber = (label: string) =>
+  z
+    .string()
+    .trim()
+    .min(1, `Enter the ${label}.`)
+    .max(20, `${label} must be 20 characters or fewer.`)
+    .regex(/^[A-Za-z0-9-]+$/, `Use letters, numbers, and hyphens for the ${label}.`);
+
+const ownershipPercentageText = z
+  .string()
+  .trim()
+  .regex(/^\d{1,3}$/, "Enter an ownership percentage from 1 to 100.")
+  .refine((value) => {
+    const percentage = Number(value);
+    return percentage >= 1 && percentage <= 100;
+  }, "Enter an ownership percentage from 1 to 100.");
+
 export const businessStepSchema = z.object({
   legalBusinessName: requiredText("the legal business name", 160),
   dba: z.string().trim().max(160, "DBA must be 160 characters or fewer."),
@@ -94,6 +113,8 @@ export const businessStepSchema = z.object({
     .string()
     .trim()
     .regex(/^\d{2}-?\d{7}$/, "Enter an EIN as 9 digits (XX-XXXXXXX)."),
+  mcNumber: carrierNumber("MC number"),
+  dotNumber: carrierNumber("DOT number"),
   businessStartDate: pastDate("the business start date"),
   industry: selectOption(industryOptions, "Select an industry."),
   street: requiredText("the street address", 160),
@@ -104,7 +125,7 @@ export const businessStepSchema = z.object({
   email: z.string().trim().email("Enter a valid email address.").max(120),
 });
 
-export const ownerStepSchema = z.object({
+const ownerFieldsSchema = z.object({
   ownerName: requiredText("the owner's full legal name", 120),
   ssn: z
     .string()
@@ -134,7 +155,71 @@ export const ownerStepSchema = z.object({
         .max(100, "Ownership cannot be more than 100%."),
     ),
   creditScoreRange: selectOption(creditScoreRanges, "Select a credit score range."),
+  ownerTwoName: z.string().trim().max(120, "Name must be 120 characters or fewer."),
+  ownerTwoTitle: z.string().trim(),
+  ownerTwoOwnershipPercentage: z.string().trim(),
+  ownerTwoPhone: z.string().trim().max(40, "Phone must be 40 characters or fewer."),
+  ownerTwoAuthorizedSigner: z.boolean(),
+  ownerThreeName: z.string().trim().max(120, "Name must be 120 characters or fewer."),
+  ownerThreeTitle: z.string().trim(),
+  ownerThreeOwnershipPercentage: z.string().trim(),
+  ownerThreePhone: z.string().trim().max(40, "Phone must be 40 characters or fewer."),
+  ownerThreeAuthorizedSigner: z.boolean(),
 });
+
+export const ownerStepSchema = ownerFieldsSchema.superRefine((owner, ctx) => {
+  refineAdditionalOwner(owner, "ownerTwo", ctx);
+  refineAdditionalOwner(owner, "ownerThree", ctx);
+});
+
+function refineAdditionalOwner(
+  owner: {
+    ownerTwoName: string;
+    ownerTwoTitle: string;
+    ownerTwoOwnershipPercentage: string;
+    ownerTwoPhone: string;
+    ownerTwoAuthorizedSigner: boolean;
+    ownerThreeName: string;
+    ownerThreeTitle: string;
+    ownerThreeOwnershipPercentage: string;
+    ownerThreePhone: string;
+    ownerThreeAuthorizedSigner: boolean;
+  },
+  prefix: "ownerTwo" | "ownerThree",
+  ctx: z.RefinementCtx,
+) {
+  const name = owner[`${prefix}Name`];
+  const title = owner[`${prefix}Title`];
+  const percentage = owner[`${prefix}OwnershipPercentage`];
+  const ownerPhone = owner[`${prefix}Phone`];
+  const authorizedSigner = owner[`${prefix}AuthorizedSigner`];
+  if (!name && !title && !percentage && !ownerPhone && !authorizedSigner) return;
+
+  if (name.length < 2) {
+    ctx.addIssue({ code: z.ZodIssueCode.custom, path: [`${prefix}Name`], message: "Enter the owner's full name." });
+  }
+  if (!ownerTitles.includes(title as (typeof ownerTitles)[number])) {
+    ctx.addIssue({ code: z.ZodIssueCode.custom, path: [`${prefix}Title`], message: "Select Owner or Co-Owner." });
+  }
+  const percentageResult = ownershipPercentageText.safeParse(percentage);
+  if (!percentageResult.success) {
+    ctx.addIssue({
+      code: z.ZodIssueCode.custom,
+      path: [`${prefix}OwnershipPercentage`],
+      message: percentageResult.error.issues[0]?.message ?? "Enter an ownership percentage from 1 to 100.",
+    });
+  }
+  if (ownerPhone) {
+    const phoneResult = phone.safeParse(ownerPhone);
+    if (!phoneResult.success) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: [`${prefix}Phone`],
+        message: phoneResult.error.issues[0]?.message ?? "Enter a valid phone number.",
+      });
+    }
+  }
+}
 
 export const fundingStepSchema = z.object({
   amountNeeded: selectOption(amountNeededOptions, "Select an amount."),
@@ -162,7 +247,7 @@ const signatureSchema = z
   .refine((value) => value.length <= 700_000, "The signature image is too large.");
 
 export const submitApplicationSchema = businessStepSchema
-  .merge(ownerStepSchema)
+  .merge(ownerFieldsSchema)
   .merge(fundingStepSchema)
   .extend({
     statements: statementsSchema,
@@ -170,11 +255,38 @@ export const submitApplicationSchema = businessStepSchema
     certified: z.literal(true, {
       errorMap: () => ({ message: "Certify that the information is true and correct." }),
     }),
+  })
+  .superRefine((application, ctx) => {
+    refineAdditionalOwner(application, "ownerTwo", ctx);
+    refineAdditionalOwner(application, "ownerThree", ctx);
   });
 
 export type BusinessStep = z.infer<typeof businessStepSchema>;
 export type StatementFile = z.infer<typeof statementSchema>;
 export type ApplicationInput = z.infer<typeof submitApplicationSchema>;
+
+const additionalOwnerSchema = z
+  .object({
+    ownerTwoName: z.string().trim().max(120, "Name must be 120 characters or fewer."),
+    ownerTwoTitle: z.string().trim(),
+    ownerTwoOwnershipPercentage: z.string().trim(),
+    ownerTwoPhone: z.string().trim().max(40, "Phone must be 40 characters or fewer."),
+    ownerTwoAuthorizedSigner: z.boolean(),
+    ownerThreeName: z.string().trim().max(120, "Name must be 120 characters or fewer."),
+    ownerThreeTitle: z.string().trim(),
+    ownerThreeOwnershipPercentage: z.string().trim(),
+    ownerThreePhone: z.string().trim().max(40, "Phone must be 40 characters or fewer."),
+    ownerThreeAuthorizedSigner: z.boolean(),
+  })
+  .superRefine((owner, ctx) => {
+    refineAdditionalOwner(owner, "ownerTwo", ctx);
+    refineAdditionalOwner(owner, "ownerThree", ctx);
+  });
+
+export function additionalOwnerFieldErrors(value: unknown) {
+  const parsed = additionalOwnerSchema.safeParse(value);
+  return parsed.success ? {} : fieldErrors(parsed.error);
+}
 
 export function fieldErrors(error: z.ZodError) {
   const flattened = error.flatten().fieldErrors;
