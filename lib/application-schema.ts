@@ -105,7 +105,7 @@ const ownershipPercentageText = z
     return percentage >= 1 && percentage <= 100;
   }, "Enter an ownership percentage from 1 to 100.");
 
-export const businessStepSchema = z.object({
+const businessFieldsSchema = z.object({
   legalBusinessName: requiredText("the legal business name", 160),
   dba: z.string().trim().max(160, "DBA must be 160 characters or fewer."),
   entityType: selectOption(entityTypes, "Select an entity type."),
@@ -113,7 +113,11 @@ export const businessStepSchema = z.object({
     .string()
     .trim()
     .regex(/^\d{2}-?\d{7}$/, "Enter an EIN as 9 digits (XX-XXXXXXX)."),
-  mcNumber: carrierNumber("MC number"),
+  mcNumber: z
+    .string()
+    .trim()
+    .max(20, "MC number must be 20 characters or fewer.")
+    .refine((value) => value === "" || /^[A-Za-z0-9-]+$/.test(value), "Use letters, numbers, and hyphens for the MC number."),
   dotNumber: carrierNumber("DOT number"),
   businessStartDate: pastDate("the business start date"),
   industry: selectOption(industryOptions, "Select an industry."),
@@ -124,6 +128,19 @@ export const businessStepSchema = z.object({
   phone,
   email: z.string().trim().email("Enter a valid email address.").max(120),
 });
+
+function requireMcNumberForTrucking(value: { industry: string; mcNumber: string }, ctx: z.RefinementCtx) {
+  const industry = value.industry.toLowerCase();
+  const needsMcNumber = industry.includes("trucking") || industry.includes("transportation");
+  if (!needsMcNumber || value.mcNumber.trim()) return;
+  ctx.addIssue({
+    code: z.ZodIssueCode.custom,
+    path: ["mcNumber"],
+    message: "Enter the MC number.",
+  });
+}
+
+export const businessStepSchema = businessFieldsSchema.superRefine(requireMcNumberForTrucking);
 
 const ownerFieldsSchema = z.object({
   ownerName: requiredText("the owner's full legal name", 120),
@@ -246,7 +263,7 @@ const signatureSchema = z
   .refine((value) => value.startsWith("data:image/png;base64,"), "Draw your signature.")
   .refine((value) => value.length <= 700_000, "The signature image is too large.");
 
-export const submitApplicationSchema = businessStepSchema
+export const submitApplicationSchema = businessFieldsSchema
   .merge(ownerFieldsSchema)
   .merge(fundingStepSchema)
   .extend({
@@ -257,6 +274,7 @@ export const submitApplicationSchema = businessStepSchema
     }),
   })
   .superRefine((application, ctx) => {
+    requireMcNumberForTrucking(application, ctx);
     refineAdditionalOwner(application, "ownerTwo", ctx);
     refineAdditionalOwner(application, "ownerThree", ctx);
   });

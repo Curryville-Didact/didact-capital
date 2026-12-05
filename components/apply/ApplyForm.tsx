@@ -410,7 +410,7 @@ export function ApplyForm() {
             <Field label="EIN" id="ein" error={errors.ein}>
               <input id="ein" className={inputClass(errors.ein)} value={draft.ein} onChange={(event) => update("ein", event.target.value)} inputMode="numeric" autoComplete="off" placeholder="12-3456789" />
             </Field>
-            <Field label="MC number" id="mcNumber" error={errors.mcNumber}>
+            <Field label="MC number" id="mcNumber" error={errors.mcNumber} hint="Required for trucking and transportation.">
               <input id="mcNumber" className={inputClass(errors.mcNumber)} value={draft.mcNumber} onChange={(event) => update("mcNumber", event.target.value)} autoComplete="off" />
             </Field>
             <Field label="DOT number" id="dotNumber" error={errors.dotNumber}>
