@@ -32,12 +32,15 @@ export function Footer() {
         <div className="mt-10 rounded-lg border border-white/10 bg-white/5 p-5">
           <p className="text-sm font-semibold uppercase tracking-[0.14em] text-gold-400">Disclaimer</p>
           <p className="mt-2 text-sm leading-relaxed text-sand-200">
-            Financing options subject to lender approval. Didact Capital is a matching service, not
+            Financing options subject to funder or lender approval. Didact Capital is a matching service, not
             a direct lender. We do not guarantee approval, rates, terms, or funding timelines.
           </p>
         </div>
 
-        <div className="mt-8 flex flex-col gap-3 border-t border-white/10 pt-6 text-sm text-sand-300 sm:flex-row sm:items-center sm:justify-between">
+        <p className="mt-8 border-t border-white/10 pt-6 text-sm leading-relaxed text-sand-300">
+          Didact Capital is operated by Surplus Savvy LLC, 12828 Oak Park Blvd, Garfield Heights, OH 44125· (216)450-2766
+        </p>
+        <div className="mt-4 flex flex-col gap-3 text-sm text-sand-300 sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} Didact Capital</p>
           <nav aria-label="Footer" className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-6 sm:gap-y-2">
             <a href="/#get-funding" className="font-semibold text-sand-100 hover:text-white">

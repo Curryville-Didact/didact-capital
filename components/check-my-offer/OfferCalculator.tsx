@@ -2,11 +2,6 @@
 
 import { useState } from "react";
 
-const comparisonAprRanges = {
-  termLoan: { label: "Term Loan", low: 0.18, high: 0.45 },
-  revenueBasedFinancing: { label: "Revenue-Based Financing", low: 0.3, high: 0.7 },
-};
-
 const products = ["Merchant cash advance", "Term loan", "Revenue-based financing"] as const;
 
 type Product = (typeof products)[number];
@@ -78,7 +73,7 @@ export function OfferCalculator() {
         Check my offer
       </h1>
       <p className="mt-3 max-w-2xl text-base leading-relaxed text-mute dark:text-sand-200">
-        Estimate the payback, cost, monthly payment, and effective APR from the numbers in an offer.
+        Estimate the total payback, cost, and approximate annualized cost from the numbers in an offer you already have.
       </p>
 
       <form className="mt-8 rounded-xl border border-sand-200 bg-white p-5 shadow-sm dark:border-navy-700 dark:bg-navy-900 sm:p-7" onSubmit={onSubmit} noValidate>
@@ -129,7 +124,9 @@ export function OfferCalculator() {
               <option value="">Select a product</option>
               {products.map((product) => (
                 <option key={product} value={product}>
-                  {product}
+                  {product === "Merchant cash advance"
+                    ? "Merchant cash advance (purchase of future receivables, not a loan)"
+                    : product}
                 </option>
               ))}
             </select>
@@ -146,42 +143,85 @@ export function OfferCalculator() {
           <dl className="mt-5 grid gap-5 sm:grid-cols-2">
             <Result label="Total payback" value={currency.format(result.totalPayback)} />
             <Result label="Total cost" value={currency.format(result.totalCost)} />
-            <Result label="Monthly payment" value={currency.format(result.monthlyPayment)} />
-            <Result label="Effective APR" value={formatApr(result.effectiveApr)} emphasis />
+            <Result label="Average monthly repayment (illustrative)" value={currency.format(result.monthlyPayment)} />
+            <div className="sm:col-span-2">
+              <Result
+                label="Estimated annualized cost (not an APR)"
+                value={formatApr(result.effectiveApr)}
+                emphasis
+                note="Simple estimate: assumes the advance is received in full on day one, the total payback is repaid in equal monthly payments over the term you entered, and no fees, true-ups, or early payoff. Actual repayment may be daily or weekly or vary with sales, which changes the annualized cost. This is not an APR under federal or state law."
+              />
+            </div>
           </dl>
-
-          <h3 className="mt-8 font-serif text-xl font-semibold text-navy-900 dark:text-sand-50">Comparison</h3>
-          <div className="mt-3 divide-y divide-sand-200 border-y border-sand-200 dark:divide-navy-700 dark:border-navy-700">
-            {Object.values(comparisonAprRanges).map((row) => (
-              <div key={row.label} className="flex items-center justify-between gap-4 py-3">
-                <span className="text-sm font-semibold text-navy-900 dark:text-sand-50">{row.label}</span>
-                <span className="text-sm font-semibold text-ink dark:text-sand-100">
-                  {formatApr(row.low)} – {formatApr(row.high)}
-                </span>
-              </div>
-            ))}
-          </div>
-          <p className="mt-4 text-xs leading-relaxed text-mute dark:text-sand-300">
-            This is an estimate, not a commitment, and not financial advice.
-          </p>
+          <EstimateDisclaimer className="mt-6" />
         </div>
       ) : null}
 
       <div className="mt-8">
-        <button
-          type="button"
-          className="btn-primary w-full sm:w-auto"
-          onClick={() => {
-            console.log({
-              advanceAmount: values.advanceAmount,
-              factorRate: values.factorRate,
-              termMonths: values.termMonths,
-              product: values.product,
-            });
-          }}
-        >
-          Get My Real Options
-        </button>
+        <div className="flex items-start gap-3">
+          <input id="qualify-consent" type="checkbox" className="mt-1 h-4 w-4 shrink-0 accent-navy-900" />
+          <label htmlFor="qualify-consent" className="text-sm leading-relaxed text-navy-900 dark:text-sand-100">
+            By checking this box and clicking See If I Qualify, I authorize Didact Capital (Surplus Savvy LLC) to contact me
+            at the number above by call and text message, including using automated technology and prerecorded or
+            artificial voice, about financing options and related services. Consent is not a condition of receiving any
+            service. Message and data rates may apply; reply STOP to opt out. See our{" "}
+            <a
+              href="/privacy"
+              className="font-semibold underline decoration-gold-500/70 underline-offset-4"
+            >
+              Privacy Policy
+            </a>{" "}
+            and{" "}
+            <a href="/terms" className="font-semibold underline decoration-gold-500/70 underline-offset-4">
+              Terms
+            </a>
+            .
+          </label>
+        </div>
+        <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+          <button
+            type="button"
+            className="btn-primary w-full sm:w-auto"
+            onClick={() => {
+              console.log({
+                advanceAmount: values.advanceAmount,
+                factorRate: values.factorRate,
+                termMonths: values.termMonths,
+                product: values.product,
+              });
+            }}
+          >
+            See If I Qualify
+          </button>
+          <a
+            href="/privacy"
+            className="text-sm font-semibold text-navy-900 underline decoration-gold-500/70 underline-offset-4 dark:text-sand-50"
+          >
+            Privacy Policy
+          </a>
+          <a
+            href="/terms"
+            className="text-sm font-semibold text-navy-900 underline decoration-gold-500/70 underline-offset-4 dark:text-sand-50"
+          >
+            Terms
+          </a>
+        </div>
+        <p className="mt-3 text-sm font-semibold text-navy-900 dark:text-sand-50">No obligation. Terms set by funders.</p>
+        <EstimateDisclaimer className="mt-3" />
+        <p className="mt-3 text-sm leading-relaxed text-mute dark:text-sand-300">
+          We do not guarantee approval, rates, terms, or funding timelines.
+        </p>
+        <div className="mt-4 space-y-2 text-xs leading-relaxed text-mute dark:text-sand-300">
+          <p>We&apos;ll share your information only with funders you approve.</p>
+          <p>
+            Submitting this form does not involve a credit check by Didact Capital. Funders may run a soft or hard credit
+            inquiry, with your authorization, as part of their review.
+          </p>
+          <p>
+            Didact Capital is a broker, not a lender or funder. We may be compensated by funders when you take an offer.
+          </p>
+          <p>Didact Capital, [STREET ADDRESS], [CITY], OH [ZIP] · [PHONE NUMBER]</p>
+        </div>
       </div>
     </section>
   );
@@ -214,11 +254,35 @@ function formatApr(rate: number) {
   return `${(rate * 100).toFixed(1)}%`;
 }
 
-function Result({ label, value, emphasis = false }: { label: string; value: string; emphasis?: boolean }) {
+function EstimateDisclaimer({ className }: { className?: string }) {
+  return (
+    <p className={`text-xs leading-relaxed text-mute dark:text-sand-300 ${className ?? ""}`}>
+      <strong className="font-semibold text-navy-900 dark:text-sand-50">Estimate only.</strong> This calculation uses only
+      the numbers you entered and the simplifying assumptions above. It is not an offer, quote, commitment, or approval,
+      and it is not an APR or a disclosure required by any state or federal law. Didact Capital is a broker that
+      introduces businesses to independent funders; we are not a lender and do not make credit decisions. Actual amounts,
+      pricing, and terms are set solely by the funder and may differ materially. Merchant cash advances are purchases of
+      future receivables, not loans. This is not legal, tax, or financial advice.
+    </p>
+  );
+}
+
+function Result({
+  label,
+  value,
+  emphasis = false,
+  note,
+}: {
+  label: string;
+  value: string;
+  emphasis?: boolean;
+  note?: string;
+}) {
   return (
     <div>
       <dt className="text-xs font-semibold uppercase tracking-wide text-mute dark:text-sand-300">{label}</dt>
       <dd className={`mt-1 font-semibold text-navy-900 dark:text-white ${emphasis ? "font-serif text-4xl" : "font-serif text-3xl"}`}>{value}</dd>
+      {note ? <p className="mt-2 text-xs font-normal leading-relaxed text-mute dark:text-sand-300">{note}</p> : null}
     </div>
   );
 }

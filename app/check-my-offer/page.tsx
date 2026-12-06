@@ -5,7 +5,8 @@ import { Header } from "@/components/Header";
 
 export const metadata: Metadata = {
   title: "Check My Offer | Didact Capital",
-  description: "Estimate payback, cost, monthly payment, and effective APR from an advance offer.",
+  description:
+    "Estimate the total payback, cost, and approximate annualized cost from the numbers in an offer you already have.",
 };
 
 export default function CheckMyOfferPage() {

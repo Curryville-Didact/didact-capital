@@ -18,7 +18,7 @@ When you use our website or submit an application, we may collect:
 
 - Name, phone number, email address, and business name
 - Business type, industry, time in business, and approximate monthly revenue
-- Loan or funding amount requested and intended use of funds
+- Financing amount requested and intended use of funds
 - If you proceed with a provider introduction: Social Security number, date of birth, and bank statements, which are collected as part of the provider's underwriting process
 
 ## 3. How We Use Your Information
@@ -78,7 +78,7 @@ Didact Capital is a matching and introduction service. We connect business owner
 
 ## 2. No Guarantees
 
-We do not guarantee approval, funding, pricing, terms, or timelines. Any approval, rate, fee, or repayment schedule is determined solely by the capital provider you choose to work with. We do not publish an APR, factor rate, or any conversion of a factor rate to APR.
+We do not guarantee approval, funding, pricing, terms, or timelines. Any approval, rate, fee, or repayment schedule is determined solely by the capital provider you choose to work with. Our website offers a calculator that converts figures you enter into an estimated annualized cost for illustration only. That estimate is not an APR under federal or state law, is not a disclosure required by any law, and is not an offer or quote. Any disclosure a funder is required to give you will come from that funder.
 
 ## 3. Your Approval Controls Sharing
 
