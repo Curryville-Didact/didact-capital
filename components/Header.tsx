@@ -8,6 +8,7 @@ const links = [
   { href: "/#industries", label: "Industries" },
   { href: "/#get-funding", label: "Get Funding" },
   { href: "/apply", label: "Apply" },
+  { href: "/check-my-offer", label: "Check My Offer" },
   { href: "/blog", label: "Blog" },
 ];
 
