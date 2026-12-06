@@ -220,7 +220,7 @@ export function OfferCalculator() {
           <p>
             Didact Capital is a broker, not a lender or funder. We may be compensated by funders when you take an offer.
           </p>
-          <p>Didact Capital, [STREET ADDRESS], [CITY], OH [ZIP] · [PHONE NUMBER]</p>
+          <p>Didact Capital, 12828 Oak Park Boulevard, Garfield Heights, OH 44125 · 216-450-2766</p>
         </div>
       </div>
     </section>
