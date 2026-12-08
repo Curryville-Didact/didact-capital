@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { issueSignedToken, presignUrl } from "@vercel/blob";
-import { APPLICATION_PDF_SIGNED_URL_MS, applicationPdfPathname, blobPathname } from "@/lib/application-pdf-link";
+import { APPLICATION_PDF_SIGNED_URL_MS, applicationPdfPathname, statementBlobPath, statementFilenames } from "@/lib/application-pdf-link";
 
 export const runtime = "nodejs";
 
@@ -115,7 +115,7 @@ async function downloadStatement(params: URLSearchParams) {
       records?: { fields?: { "Bank Statement URLs"?: string } }[];
     };
     const stored = data.records?.[0]?.fields?.["Bank Statement URLs"] ?? "";
-    const pathname = statementPathname(stored, filename);
+    const pathname = statementFilenames(stored).includes(filename) ? statementBlobPath(filename) : "";
 
     if (!pathname) {
       return NextResponse.json({ message: "Application not found." }, { status: 404 });
@@ -143,14 +143,4 @@ async function downloadStatement(params: URLSearchParams) {
 }
 
 const statementFilenamePattern = /^[A-Za-z0-9][A-Za-z0-9._-]{0,160}\.pdf$/;
-
-function statementPathname(stored: string, filename: string) {
-  const entries = stored.split(",").map((entry) => entry.trim()).filter(Boolean);
-  for (const entry of entries) {
-    if (entry === filename) return `statements/${filename}`;
-    const pathname = blobPathname(entry);
-    if (pathname === filename || pathname.endsWith(`/${filename}`)) return pathname;
-  }
-  return "";
-}
 

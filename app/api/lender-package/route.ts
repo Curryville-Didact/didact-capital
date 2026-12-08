@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { issueSignedToken, presignUrl } from "@vercel/blob";
-import { APPLICATION_PDF_SIGNED_URL_MS, applicationPdfPathname, blobPathname } from "@/lib/application-pdf-link";
+import { APPLICATION_PDF_SIGNED_URL_MS, applicationPdfPathname, statementBlobPath, statementFilenames } from "@/lib/application-pdf-link";
 
 export const runtime = "nodejs";
 
@@ -122,20 +122,8 @@ async function signedReadUrl(token: string, pathname: string) {
 }
 
 function statementFiles(stored: string) {
-  const files: { filename: string; pathname: string }[] = [];
-  for (const entry of stored.split(/[\n,]+/)) {
-    const value = entry.trim();
-    if (!value) continue;
-    const fromUrl = blobPathname(value);
-    if (fromUrl) {
-      const filename = fromUrl.split("/").pop() ?? "";
-      if (statementFilenamePattern.test(filename)) files.push({ filename, pathname: fromUrl });
-      continue;
-    }
-    if (statementFilenamePattern.test(value) && !value.includes("..")) {
-      files.push({ filename: value, pathname: `statements/${value}` });
-    }
-  }
-  return files;
+  return statementFilenames(stored)
+    .filter((filename) => statementFilenamePattern.test(filename))
+    .map((filename) => ({ filename, pathname: statementBlobPath(filename) }));
 }
 
