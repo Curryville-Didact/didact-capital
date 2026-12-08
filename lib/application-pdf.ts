@@ -1,6 +1,7 @@
 import { PDFDocument, StandardFonts, rgb, type PDFFont, type PDFPage } from "pdf-lib";
 import type { ApplicationInput } from "@/lib/application-schema";
 import { formatAddress, plainDashes } from "@/lib/application-schema";
+import { maskSsn } from "@/lib/ssn-mask";
 
 const navy = rgb(0.07, 0.16, 0.28);
 const ink = rgb(0.12, 0.14, 0.16);
@@ -37,7 +38,7 @@ export async function buildApplicationPdf(application: ApplicationInput, applica
   y = section(page, "Owner", y - 6, bold);
   y = rows(page, regular, y, [
     ["Name", application.ownerName],
-    ["SSN", `***-**-${lastFour(application.ssn)}`],
+    ["SSN", maskSsn(application.ssn)],
     ["Date of birth", application.dateOfBirth],
     ["Ownership", String(application.ownershipPercentage)],
     ["Credit score", plainDashes(application.creditScoreRange)],
@@ -96,10 +97,6 @@ function additionalOwnerLine(name: string, title: string, percentage: string, ph
   if (!name.trim()) return "—";
   const phoneText = phone.trim() ? `, ${phone.trim()}` : "";
   return `${name.trim()}, ${title}, ${percentage}%${phoneText}, ${authorizedSigner ? "authorized signer" : "not an authorized signer"}`;
-}
-
-function lastFour(ssn: string) {
-  return ssn.replace(/\D/g, "").slice(-4);
 }
 
 function signatureBytes(dataUrl: string) {

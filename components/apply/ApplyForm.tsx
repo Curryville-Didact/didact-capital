@@ -22,6 +22,7 @@ import {
   useOfFundsOptions,
   type StatementFile,
 } from "@/lib/application-schema";
+import { maskSsn } from "@/lib/ssn-mask";
 const STORAGE_KEY = "didact-apply-draft";
 
 const steps = ["Business", "Owner", "Funding", "Statements", "Signature", "Review"] as const;
@@ -626,7 +627,7 @@ export function ApplyForm() {
             ]} />
             <Review title="Owner" onEdit={() => goTo(1)} rows={[
               ["Name", draft.ownerName],
-              ["SSN", ssn || "—"],
+              ["SSN", ssn ? maskSsn(ssn) : "—"],
               ["Date of birth", draft.dateOfBirth],
               ["Ownership", draft.ownershipPercentage ? `${draft.ownershipPercentage}%` : "—"],
               ["Credit score", draft.creditScoreRange],
@@ -788,10 +789,11 @@ function SsnInput({ value, invalid, onChange }: { value: string; invalid: boolea
   return (
     <input
       id="ssn"
+      type="password"
       inputMode="numeric"
       autoComplete="off"
       aria-invalid={invalid}
-      placeholder="123-45-6789"
+      placeholder="***-**-****"
       className={inputClass(invalid ? "invalid" : undefined)}
       value={value}
       onChange={(event) => onChange(formatSsnInput(event.target.value))}

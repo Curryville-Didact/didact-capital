@@ -12,6 +12,7 @@ import { notifyNewApplication } from "@/lib/application-email";
 import { clientIp, rateLimit } from "@/lib/rate-limit";
 import { sourceForApplicationRecord } from "@/lib/application-source";
 import { encryptSsn } from "@/lib/ssn-crypto";
+import { maskSsn } from "@/lib/ssn-mask";
 import { applicationPdfDownloadUrl, statementDownloadList, statementUrlFields } from "@/lib/application-pdf-link";
 
 export const runtime = "nodejs";
@@ -98,6 +99,7 @@ export async function POST(request: Request) {
     // Temporary for debugging: omit Ownership Percentage from the Airtable payload.
     // "Ownership Percentage": String(application.ownershipPercentage),
     "SSN Encrypted": ssnEncrypted,
+    "SSN Masked": maskSsn(application.ssn),
     "Credit Score Range": plainDashes(application.creditScoreRange),
     "Amount Needed": plainDashes(application.amountNeeded),
     "Use of Funds": plainDashes(application.useOfFunds),
