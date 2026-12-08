@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { issueSignedToken, presignUrl } from "@vercel/blob";
+import { APPLICATION_PDF_SIGNED_URL_MS, applicationPdfPathname, blobPathname } from "@/lib/application-pdf-link";
 
 export const runtime = "nodejs";
 
@@ -47,14 +48,17 @@ export async function GET(request: Request) {
     const data = (await airtable.json()) as {
       records?: { fields?: { "Application PDF URL"?: string } }[];
     };
-    const pdfUrl = data.records?.[0]?.fields?.["Application PDF URL"]?.trim() ?? "";
-    const pathname = blobPathname(pdfUrl);
-
-    if (!pathname) {
+    const record = data.records?.[0];
+    const pdfUrl = record?.fields?.["Application PDF URL"]?.trim() ?? "";
+    if (!record || !pdfUrl) {
       return NextResponse.json({ message: "Application not found." }, { status: 404 });
     }
 
-    const validUntil = Date.now() + 5 * 60 * 1000;
+    // The Airtable value is either a legacy private blob URL or the durable
+    // /api/download-pdf link. Both resolve to the same private object. The
+    // signed read URL lasts 5 minutes and is followed immediately below.
+    const pathname = applicationPdfPathname(id, pdfUrl);
+    const validUntil = Date.now() + APPLICATION_PDF_SIGNED_URL_MS;
     const signed = await issueSignedToken({
       token,
       pathname,
@@ -150,14 +154,3 @@ function statementPathname(stored: string, filename: string) {
   return "";
 }
 
-function blobPathname(pdfUrl: string) {
-  try {
-    const url = new URL(pdfUrl);
-    if (!url.hostname.endsWith(".blob.vercel-storage.com")) return "";
-    const pathname = decodeURIComponent(url.pathname).replace(/^\/+/, "");
-    if (!pathname || pathname.includes("..")) return "";
-    return pathname;
-  } catch {
-    return "";
-  }
-}

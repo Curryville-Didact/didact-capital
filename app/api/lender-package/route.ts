@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { issueSignedToken, presignUrl } from "@vercel/blob";
+import { APPLICATION_PDF_SIGNED_URL_MS, applicationPdfPathname, blobPathname } from "@/lib/application-pdf-link";
 
 export const runtime = "nodejs";
 
@@ -68,7 +69,8 @@ export async function GET(request: Request) {
       return NextResponse.json({ message: "Application not found." }, { status: 404 });
     }
 
-    const pdfPath = blobPathname(fields["Application PDF URL"]?.trim() ?? "");
+    const storedPdfUrl = fields["Application PDF URL"]?.trim() ?? "";
+    const pdfPath = storedPdfUrl ? applicationPdfPathname(id, storedPdfUrl) : "";
     if (!pdfPath) {
       console.error("Lender package is missing the application PDF.");
       return NextResponse.json({ message: friendlyError }, { status: 500 });
@@ -103,7 +105,7 @@ export async function GET(request: Request) {
 }
 
 async function signedReadUrl(token: string, pathname: string) {
-  const validUntil = Date.now() + 5 * 60 * 1000;
+  const validUntil = Date.now() + APPLICATION_PDF_SIGNED_URL_MS;
   const signed = await issueSignedToken({
     token,
     pathname,
@@ -137,14 +139,3 @@ function statementFiles(stored: string) {
   return files;
 }
 
-function blobPathname(pdfUrl: string) {
-  try {
-    const url = new URL(pdfUrl);
-    if (!url.hostname.endsWith(".blob.vercel-storage.com")) return "";
-    const pathname = decodeURIComponent(url.pathname).replace(/^\/+/, "");
-    if (!pathname || pathname.includes("..")) return "";
-    return pathname;
-  } catch {
-    return "";
-  }
-}

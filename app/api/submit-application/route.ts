@@ -12,6 +12,7 @@ import { notifyNewApplication } from "@/lib/application-email";
 import { clientIp, rateLimit } from "@/lib/rate-limit";
 import { sourceForApplicationRecord } from "@/lib/application-source";
 import { encryptSsn } from "@/lib/ssn-crypto";
+import { applicationPdfDownloadUrl } from "@/lib/application-pdf-link";
 
 export const runtime = "nodejs";
 
@@ -151,12 +152,15 @@ export async function POST(request: Request) {
         return NextResponse.json({ ok: true, applicationId: id, message: "Your application was received, but the PDF could not be saved." });
       }
 
-      const blob = await put(`applications/application-${id}.pdf`, Buffer.from(pdf), {
+      await put(`applications/application-${id}.pdf`, Buffer.from(pdf), {
         access: "private",
         contentType: "application/pdf",
         token,
       });
 
+      // Airtable stores the durable site link, not the private blob URL.
+      // /api/download-pdf signs a 5-minute read URL on each open. See lib/application-pdf-link.ts.
+      const pdfUrl = applicationPdfDownloadUrl(id);
       if (recordId) {
         const update = await fetch(`${url}/${encodeURIComponent(recordId)}`, {
           method: "PATCH",
@@ -164,7 +168,7 @@ export async function POST(request: Request) {
             Authorization: `Bearer ${apiKey}`,
             "Content-Type": "application/json",
           },
-          body: JSON.stringify({ fields: { "Application PDF URL": blob.url } }),
+          body: JSON.stringify({ fields: { "Application PDF URL": pdfUrl } }),
         });
         if (!update.ok) {
           console.error("Application PDF URL was not saved", id, update.status);
@@ -185,7 +189,7 @@ export async function POST(request: Request) {
       });
       console.log("Resend response:", emailResult);
 
-      return NextResponse.json({ ok: true, applicationId: id, pdfUrl: blob.url });
+      return NextResponse.json({ ok: true, applicationId: id, pdfUrl });
     } catch (error) {
       console.error("Application PDF could not be generated", id, error instanceof Error ? error.name : "Error");
       return NextResponse.json({ ok: true, applicationId: id, message: "Your application was received, but the PDF could not be saved." });
