@@ -12,7 +12,7 @@ import { notifyNewApplication } from "@/lib/application-email";
 import { clientIp, rateLimit } from "@/lib/rate-limit";
 import { sourceForApplicationRecord } from "@/lib/application-source";
 import { encryptSsn } from "@/lib/ssn-crypto";
-import { applicationPdfDownloadUrl, statementDownloadList } from "@/lib/application-pdf-link";
+import { applicationPdfDownloadUrl, statementDownloadList, statementUrlFields } from "@/lib/application-pdf-link";
 
 export const runtime = "nodejs";
 
@@ -103,6 +103,7 @@ export async function POST(request: Request) {
     "Use of Funds": plainDashes(application.useOfFunds),
     "How Soon": plainDashes(application.howSoon),
     "Bank Statement URLs": statementDownloadList(id, application.statements.map((file) => file.name)),
+    ...statementUrlFields(id, application.statements.map((file) => file.name)),
     Status: "New",
     Lender: "Unassigned",
     Notes: notes,

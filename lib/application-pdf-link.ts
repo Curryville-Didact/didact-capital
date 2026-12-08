@@ -35,6 +35,15 @@ export function statementDownloadList(applicationId: string, filenames: string[]
   return filenames.map((filename) => statementDownloadUrl(applicationId, filename)).join("\n");
 }
 
+/** Airtable only linkifies the first URL in a long-text field, so each statement also gets its own URL field. */
+export function statementUrlFields(applicationId: string, filenames: string[]) {
+  const fields: Record<string, string> = {};
+  filenames.slice(0, 5).forEach((filename, index) => {
+    fields[`Statement ${index + 1} URL`] = statementDownloadUrl(applicationId, filename);
+  });
+  return fields;
+}
+
 export function statementFilenames(stored: string) {
   const names: string[] = [];
   for (const entry of stored.split(/[\n,]+/)) {
