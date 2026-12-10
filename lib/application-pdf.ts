@@ -52,6 +52,7 @@ export async function buildApplicationPdf(application: ApplicationInput, applica
     ["Amount needed", plainDashes(application.amountNeeded)],
     ["Use of funds", plainDashes(application.useOfFunds)],
     ["How soon", plainDashes(application.howSoon)],
+    ...truckingFundingRows(application),
   ]);
 
   y = section(page, "Bank statements", y - 6, bold);
@@ -91,6 +92,16 @@ export async function buildApplicationPdf(application: ApplicationInput, applica
   pdf.setTitle(`Didact Capital application ${applicationId}`);
   pdf.setAuthor("Didact Capital");
   return pdf.save();
+}
+
+function truckingFundingRows(application: ApplicationInput): Array<[string, string]> {
+  const trucking = /trucking|transportation/i.test(application.industry);
+  if (!trucking && !application.powerUnits && !application.truckingMcDot && !application.truckingUseOfFunds) return [];
+  return [
+    ["Power units", application.powerUnits || "—"],
+    ["MC/DOT number", application.truckingMcDot || "—"],
+    ["Primary use of funds", application.truckingUseOfFunds || "—"],
+  ];
 }
 
 function additionalOwnerLine(name: string, title: string, percentage: string, phone: string, authorizedSigner: boolean) {

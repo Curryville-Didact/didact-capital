@@ -9,6 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${site}/apply`, lastModified, changeFrequency: "monthly", priority: 0.9 },
     { url: `${site}/working-capital-for-contractors`, lastModified, changeFrequency: "weekly", priority: 0.8 },
     { url: `${site}/trucking-financing`, lastModified, changeFrequency: "weekly", priority: 0.8 },
+    { url: `${site}/owner-operators`, lastModified: "2026-12-10", changeFrequency: "weekly", priority: 0.8 },
     { url: `${site}/equipment-financing`, lastModified, changeFrequency: "weekly", priority: 0.8 },
     { url: `${site}/factoring-for-owner-operators`, lastModified, changeFrequency: "weekly", priority: 0.8 },
     { url: `${site}/how-merchant-cash-advances-work`, lastModified, changeFrequency: "weekly", priority: 0.8 },

@@ -40,6 +40,16 @@ export const howSoonOptions = [
   "Just exploring",
 ] as const;
 
+export const powerUnitOptions = ["1", "2–5", "6–10", "11+"] as const;
+
+export const truckingFundUseOptions = [
+  "Equipment / truck or trailer",
+  "Repairs",
+  "Fuel",
+  "Insurance",
+  "Other working capital",
+] as const;
+
 export const ownerTitles = ["Owner", "Co-Owner"] as const;
 
 export function plainDashes(value: string) {
@@ -238,10 +248,29 @@ function refineAdditionalOwner(
   }
 }
 
+const optionalSelect = (options: readonly string[], message: string) => {
+  const allowed = new Set(["", ...options.map(plainDashes)]);
+  return z
+    .string()
+    .trim()
+    .transform(plainDashes)
+    .refine((value) => allowed.has(value), { message });
+};
+
 export const fundingStepSchema = z.object({
   amountNeeded: selectOption(amountNeededOptions, "Select an amount."),
   useOfFunds: selectOption(useOfFundsOptions, "Select how the funds will be used."),
   howSoon: selectOption(howSoonOptions, "Select when you need funds."),
+  powerUnits: optionalSelect(powerUnitOptions, "Select a power-unit range or leave it blank."),
+  truckingMcDot: z
+    .string()
+    .trim()
+    .max(40, "MC/DOT number must be 40 characters or fewer.")
+    .refine(
+      (value) => value === "" || /^[A-Za-z0-9\s/-]+$/.test(value),
+      "Use letters, numbers, spaces, slashes, and hyphens for the MC/DOT number.",
+    ),
+  truckingUseOfFunds: optionalSelect(truckingFundUseOptions, "Select a primary use or leave it blank."),
 });
 
 export const statementSchema = z.object({

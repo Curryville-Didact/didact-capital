@@ -14,6 +14,8 @@ import {
   entityTypes,
   howSoonOptions,
   ownerTitles,
+  powerUnitOptions,
+  truckingFundUseOptions,
   fieldErrors,
   fundingStepSchema,
   ownerStepSchema,
@@ -63,6 +65,9 @@ type Draft = {
   amountNeeded: string;
   useOfFunds: string;
   howSoon: string;
+  powerUnits: string;
+  truckingMcDot: string;
+  truckingUseOfFunds: string;
   statements: StatementFile[];
 };
 
@@ -104,6 +109,9 @@ const emptyDraft: Draft = {
   amountNeeded: "",
   useOfFunds: "",
   howSoon: "",
+  powerUnits: "",
+  truckingMcDot: "",
+  truckingUseOfFunds: "",
   statements: [],
 };
 
@@ -519,6 +527,37 @@ export function ApplyForm() {
             <Select label="Amount needed" id="amountNeeded" value={draft.amountNeeded} error={errors.amountNeeded} options={amountNeededOptions} onChange={(value) => update("amountNeeded", value)} />
             <Select label="Use of funds" id="useOfFunds" value={draft.useOfFunds} error={errors.useOfFunds} options={useOfFundsOptions} onChange={(value) => update("useOfFunds", value)} />
             <Select label="How soon do you need funds?" id="howSoon" value={draft.howSoon} error={errors.howSoon} options={howSoonOptions} onChange={(value) => update("howSoon", value)} />
+            {showsTruckingFields(draft.industry) ? (
+              <fieldset className="grid gap-4 rounded-md border border-sand-200 bg-sand-50 p-4">
+                <legend className="px-1 text-sm font-semibold text-navy-900">Optional – for trucking</legend>
+                <p className="text-sm leading-relaxed text-mute">These are not required. Leave them blank if they do not apply.</p>
+                <Select
+                  label="Number of power units"
+                  id="powerUnits"
+                  value={draft.powerUnits}
+                  error={errors.powerUnits}
+                  options={powerUnitOptions}
+                  onChange={(value) => update("powerUnits", value)}
+                />
+                <Field label="MC/DOT number" id="truckingMcDot" error={errors.truckingMcDot} hint="Optional. Letters, numbers, spaces, slashes, and hyphens.">
+                  <input
+                    id="truckingMcDot"
+                    className={inputClass(errors.truckingMcDot)}
+                    value={draft.truckingMcDot}
+                    onChange={(event) => update("truckingMcDot", event.target.value)}
+                    autoComplete="off"
+                  />
+                </Field>
+                <Select
+                  label="Primary use of funds"
+                  id="truckingUseOfFunds"
+                  value={draft.truckingUseOfFunds}
+                  error={errors.truckingUseOfFunds}
+                  options={truckingFundUseOptions}
+                  onChange={(value) => update("truckingUseOfFunds", value)}
+                />
+              </fieldset>
+            ) : null}
           </div>
         ) : null}
 
@@ -639,6 +678,13 @@ export function ApplyForm() {
               ["Amount", draft.amountNeeded],
               ["Use of funds", draft.useOfFunds],
               ["How soon", draft.howSoon],
+              ...(showsTruckingFields(draft.industry) || draft.powerUnits || draft.truckingMcDot || draft.truckingUseOfFunds
+                ? [
+                    ["Power units", draft.powerUnits || "—"],
+                    ["MC/DOT number", draft.truckingMcDot || "—"],
+                    ["Primary use of funds", draft.truckingUseOfFunds || "—"],
+                  ]
+                : []),
             ]} />
             <Review title="Bank statements" onEdit={() => goTo(3)} rows={draft.statements.map((file) => [file.name, "Uploaded"])} />
             <section className="mt-6 border-t border-sand-200 pt-5">
@@ -969,4 +1015,8 @@ function Review({ title, rows, onEdit }: { title: string; rows: string[][]; onEd
 
 function inputClass(invalid?: string) {
   return `field-input ${invalid ? "field-input-error" : ""}`;
+}
+
+function showsTruckingFields(industry: string) {
+  return /trucking|transportation/i.test(industry);
 }
