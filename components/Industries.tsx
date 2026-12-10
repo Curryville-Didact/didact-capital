@@ -38,32 +38,37 @@ export function Industries() {
             </div>
           </article>
 
-          <article className="relative overflow-hidden rounded-xl border border-sand-200 bg-white transition duration-200 ease-out hover:z-10 hover:-translate-y-0.5 hover:border-gold-500 hover:shadow-[0_14px_32px_-18px_rgba(7,19,34,0.55)] motion-reduce:transition-none">
-            <div className="flex items-center gap-4 border-b border-sand-200 bg-navy-900 px-6 py-5 text-white">
-              <FleetMark />
-              <h3 className="font-serif text-2xl font-semibold">Trucking &amp; Fleet</h3>
-            </div>
-            <div className="px-6 py-6">
-              <p className="text-base leading-relaxed text-mute">
-                Owner-operators and small fleets are seeing stronger rates in many lanes as capacity
-                tightens. The improved cash flow can cover equipment, repairs, fuel, or insurance gaps
-                without parking the truck.
-              </p>
-              <ul className="mt-5 space-y-2 text-sm font-semibold text-navy-900">
-                <li>Owner-operators</li>
-                <li>Small and mid-size fleets</li>
-                <li>Equipment financing or working capital</li>
-              </ul>
-              <p className="mt-5 text-sm leading-relaxed text-mute">
-                Most common uses right now: Truck or trailer down payments and upgrades, repairs to
-                keep units running, fuel, and insurance gaps.
-              </p>
-              <p className="mt-5 text-sm leading-relaxed text-mute">
-                Have a unit to put back on the road or a rate environment that supports the next
-                payment? Start with the application.
-              </p>
-            </div>
-          </article>
+          <div>
+            <article className="relative overflow-hidden rounded-xl border border-sand-200 bg-white transition duration-200 ease-out hover:z-10 hover:-translate-y-0.5 hover:border-gold-500 hover:shadow-[0_14px_32px_-18px_rgba(7,19,34,0.55)] motion-reduce:transition-none">
+              <div className="flex items-center gap-4 border-b border-sand-200 bg-navy-900 px-6 py-5 text-white">
+                <FleetMark />
+                <h3 className="font-serif text-2xl font-semibold">Trucking &amp; Fleet</h3>
+              </div>
+              <div className="px-6 py-6">
+                <p className="text-base leading-relaxed text-mute">
+                  Freight rates have firmed in some lanes as capacity tightens. Financing can help cover
+                  equipment, repairs, fuel, or insurance gaps so you can plan around downtime.
+                </p>
+                <ul className="mt-5 space-y-2 text-sm font-semibold text-navy-900">
+                  <li>Owner-operators</li>
+                  <li>Small and mid-size fleets</li>
+                  <li>Equipment financing or working capital</li>
+                </ul>
+                <p className="mt-5 text-sm leading-relaxed text-mute">
+                  Common uses include: Truck or trailer down payments and upgrades, repairs to keep units
+                  running, fuel, and insurance gaps.
+                </p>
+                <p className="mt-5 text-sm leading-relaxed text-mute">
+                  Have a unit to put back on the road or an upgrade you’re planning? Start with the
+                  application.
+                </p>
+              </div>
+            </article>
+            <p className="mt-3 text-sm leading-relaxed text-mute">
+              Financing subject to funder or lender approval. Didact Capital is a matching service, not a
+              lender. Terms vary.
+            </p>
+          </div>
         </div>
 
       </div>
