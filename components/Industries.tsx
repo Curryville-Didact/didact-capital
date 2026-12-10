@@ -45,16 +45,22 @@ export function Industries() {
             </div>
             <div className="px-6 py-6">
               <p className="text-base leading-relaxed text-mute">
-                Owner-operators through multi-truck fleets that need working capital, repairs, or
-                equipment funding without parking the routes.
+                Owner-operators and small fleets are seeing stronger rates in many lanes as capacity
+                tightens. The improved cash flow can cover equipment, repairs, fuel, or insurance gaps
+                without parking the truck.
               </p>
               <ul className="mt-5 space-y-2 text-sm font-semibold text-navy-900">
                 <li>Owner-operators</li>
                 <li>Small and mid-size fleets</li>
-                <li>Equipment or working-capital needs</li>
+                <li>Equipment financing or working capital</li>
               </ul>
               <p className="mt-5 text-sm leading-relaxed text-mute">
-                Most common uses: Repairs, down payments, fuel, and insurance gaps
+                Most common uses right now: Truck or trailer down payments and upgrades, repairs to
+                keep units running, fuel, and insurance gaps.
+              </p>
+              <p className="mt-5 text-sm leading-relaxed text-mute">
+                Have a unit to put back on the road or a rate environment that supports the next
+                payment? Start with the application.
               </p>
             </div>
           </article>
