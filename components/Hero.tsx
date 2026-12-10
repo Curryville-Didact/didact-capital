@@ -1,3 +1,5 @@
+import { LeadForm } from "@/components/LeadForm";
+
 const gridStyle = {
   backgroundImage:
     "linear-gradient(to right, rgba(255,255,255,0.045) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.045) 1px, transparent 1px)",
@@ -16,7 +18,7 @@ export function Hero() {
           className="pointer-events-none absolute -right-16 top-0 hidden h-72 w-72 rounded-full bg-gold-500/15 blur-3xl md:block"
         />
 
-        <div className="relative mx-auto max-w-page lg:px-8 lg:pb-20 lg:pt-16">
+        <div className="relative mx-auto max-w-page lg:grid lg:grid-cols-[minmax(0,1.05fr)_minmax(22rem,0.95fr)] lg:items-start lg:gap-12 lg:px-8 lg:pb-20 lg:pt-16">
           <section
             id="hero"
             className="relative overflow-hidden bg-navy-900 text-white md:bg-transparent lg:overflow-visible"
@@ -54,8 +56,20 @@ export function Hero() {
                 ))}
               </ul>
 
+              <div className="mt-8 flex flex-col items-start gap-3">
+                <a href="#get-funding" className="btn-primary">
+                  Check Your Options
+                </a>
+                <p className="text-sm text-sand-200">Most owners hear back within 24 hours</p>
+              </div>
             </div>
             <div className="h-px bg-gold-500/80 md:hidden" aria-hidden="true" />
+          </section>
+
+          <section aria-label="Funding request" className="bg-white md:bg-transparent">
+            <div className="px-5 py-10 sm:px-8 md:px-8 md:pb-16 md:pt-8 lg:p-0">
+              <LeadForm />
+            </div>
           </section>
         </div>
         <div className="relative hidden h-px bg-gold-500/80 md:block" aria-hidden="true" />

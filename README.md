@@ -2,7 +2,7 @@
 
 Single-page marketing site for Didact Capital, a working-capital matching service for construction companies and trucking and fleet operators.
 
-The homepage is the marketing page. The full financing application lives at `/apply` and posts to `POST /api/submit-application`. The Airtable token stays on the server.
+The homepage lead form validates in the browser with React Hook Form and Zod, then posts to `POST /api/submit-lead`. That route validates again and creates a record in the Didact Capital Leads table. The full financing application lives at `/apply` and posts to `POST /api/submit-application`. The Airtable token stays on the server.
 
 ## Local development
 
@@ -26,6 +26,8 @@ npm run build
 2. Set `AIRTABLE_API_KEY` and `AIRTABLE_BASE_ID`. `AIRTABLE_TABLE_NAME` should be `Didact Capital Leads`.
 3. Restart the server.
 
+The lead route maps the form to the Airtable fields Full Name, Business Name, Email, Phone, Industry, Monthly Revenue, Amount Needed, How Soon, and Use of Funds. It also sets Status (`New`) and Source from the visit. The hidden company-website field is a spam trap and is not written to Airtable. The handler lives in `app/api/submit-lead/route.ts`.
+
 Applications are written to the Applications table by `app/api/submit-application/route.ts`.
 
 ## Deployment
@@ -38,8 +40,9 @@ Applications are written to the Applications table by `app/api/submit-applicatio
 ## Project structure
 
 - `app/page.tsx` — page composition
-- `components/` — header, hero, problem, process, industries, footer
+- `components/` — header, hero, form, problem, process, industries, footer
 - `lib/lead-schema.ts` — shared Zod schema and field options
+- `app/api/submit-lead/route.ts` — homepage lead endpoint
 - `app/apply/page.tsx` — full financing application
 - `app/api/submit-application/route.ts` — application endpoint
 - `app/api/lender-export/route.ts` — decrypts an SSN for the lender portal

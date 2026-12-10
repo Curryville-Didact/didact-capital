@@ -3,6 +3,7 @@ import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
 import { HowItWorks } from "@/components/HowItWorks";
 import { Industries } from "@/components/Industries";
+import { MobileFundingBar } from "@/components/MobileFundingBar";
 import { Problem } from "@/components/Problem";
 
 export default function HomePage() {
@@ -16,6 +17,7 @@ export default function HomePage() {
         <Industries />
       </main>
       <Footer />
+      <MobileFundingBar />
     </>
   );
 }

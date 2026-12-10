@@ -4,7 +4,7 @@ import { contactEmail } from "@/lib/contact";
 export function Footer() {
   return (
     <footer className="bg-navy-950 text-sand-100">
-      <div className="mx-auto max-w-page px-5 py-14 sm:px-8 md:py-16">
+      <div className="mx-auto max-w-page px-5 pb-28 pt-14 sm:px-8 md:py-16">
         <div className="grid gap-10 lg:grid-cols-[minmax(0,1.4fr)_minmax(14rem,0.6fr)]">
           <div>
             <Logo tone="light" />
