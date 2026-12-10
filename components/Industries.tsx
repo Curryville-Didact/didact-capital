@@ -65,6 +65,15 @@ export function Industries() {
               </div>
             </article>
             <p className="mt-3 text-sm leading-relaxed text-mute">
+              See what financing options fit a stronger rate environment.{" "}
+              <a
+                href="/apply"
+                className="font-semibold text-navy-900 underline decoration-gold-600/60 underline-offset-4 hover:text-gold-700"
+              >
+                Start with the application.
+              </a>
+            </p>
+            <p className="mt-3 text-sm leading-relaxed text-mute">
               Financing subject to funder or lender approval. Didact Capital is a matching service, not a
               lender. Terms vary.
             </p>

@@ -8,56 +8,66 @@ const gridStyle = {
 
 export function Hero() {
   return (
-    <div className="relative md:overflow-hidden md:bg-navy-900">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 hidden md:block" style={gridStyle} />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-16 top-0 hidden h-72 w-72 rounded-full bg-gold-500/15 blur-3xl md:block"
-      />
+    <>
+      <div className="relative md:overflow-hidden md:bg-navy-900">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 hidden md:block" style={gridStyle} />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-16 top-0 hidden h-72 w-72 rounded-full bg-gold-500/15 blur-3xl md:block"
+        />
 
-      <div className="relative mx-auto max-w-page lg:px-8 lg:pb-20 lg:pt-16">
-        <section
-          id="hero"
-          className="relative overflow-hidden bg-navy-900 text-white md:bg-transparent lg:overflow-visible"
-          aria-labelledby="hero-heading"
-        >
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 md:hidden" style={gridStyle} />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -right-16 top-0 h-72 w-72 rounded-full bg-gold-500/15 blur-3xl md:hidden"
-          />
+        <div className="relative mx-auto max-w-page lg:px-8 lg:pb-20 lg:pt-16">
+          <section
+            id="hero"
+            className="relative overflow-hidden bg-navy-900 text-white md:bg-transparent lg:overflow-visible"
+            aria-labelledby="hero-heading"
+          >
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 md:hidden" style={gridStyle} />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-16 top-0 h-72 w-72 rounded-full bg-gold-500/15 blur-3xl md:hidden"
+            />
 
-          <div className="relative max-w-xl px-5 pb-12 pt-9 sm:px-8 sm:pb-16 sm:pt-12 md:pb-0 lg:px-0 lg:pb-0 lg:pt-4">
-            <p className="text-sm font-semibold uppercase tracking-[0.16em] text-gold-400">
-              Working capital matching
-            </p>
-            <h1
-              id="hero-heading"
-              className="mt-4 font-serif text-[2rem] font-semibold leading-[1.15] tracking-tight text-white sm:text-5xl lg:text-[3.15rem]"
-            >
-              Working Capital for Contractors and Fleet Owners When Cash Is Tight
-            </h1>
-            <p className="mt-5 max-w-xl text-lg leading-relaxed text-sand-100 sm:text-xl">
-              Fast, flexible funding for equipment, payroll, materials, and job mobilization. We match
-              you with the right lender — no generic applications.
-            </p>
+            <div className="relative max-w-xl px-5 pb-12 pt-9 sm:px-8 sm:pb-16 sm:pt-12 md:pb-0 lg:px-0 lg:pb-0 lg:pt-4">
+              <p className="text-sm font-semibold uppercase tracking-[0.16em] text-gold-400">
+                Working capital matching
+              </p>
+              <h1
+                id="hero-heading"
+                className="mt-4 font-serif text-[2rem] font-semibold leading-[1.15] tracking-tight text-white sm:text-5xl lg:text-[3.15rem]"
+              >
+                Working Capital for Contractors and Fleet Owners When Cash Is Tight
+              </h1>
+              <p className="mt-5 max-w-xl text-lg leading-relaxed text-sand-100 sm:text-xl">
+                Fast, flexible funding for equipment, payroll, materials, and job mobilization. We match
+                you with the right lender — no generic applications.
+              </p>
 
-            <ul className="mt-6 flex flex-wrap gap-2" aria-label="Industries we focus on">
-              {["Construction", "Trucking & Logistics"].map((label) => (
-                <li key={label}>
-                  <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-sm font-semibold text-sand-50">
-                    <span className="h-1.5 w-1.5 rounded-full bg-gold-400" aria-hidden="true" />
-                    {label}
-                  </span>
-                </li>
-              ))}
-            </ul>
+              <ul className="mt-6 flex flex-wrap gap-2" aria-label="Industries we focus on">
+                {["Construction", "Trucking & Logistics"].map((label) => (
+                  <li key={label}>
+                    <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-sm font-semibold text-sand-50">
+                      <span className="h-1.5 w-1.5 rounded-full bg-gold-400" aria-hidden="true" />
+                      {label}
+                    </span>
+                  </li>
+                ))}
+              </ul>
 
-          </div>
-          <div className="h-px bg-gold-500/80 md:hidden" aria-hidden="true" />
-        </section>
+            </div>
+            <div className="h-px bg-gold-500/80 md:hidden" aria-hidden="true" />
+          </section>
+        </div>
+        <div className="relative hidden h-px bg-gold-500/80 md:block" aria-hidden="true" />
       </div>
-      <div className="relative hidden h-px bg-gold-500/80 md:block" aria-hidden="true" />
-    </div>
+      <section aria-label="Rate environment" className="border-b border-sand-200 bg-sand-50">
+        <div className="mx-auto max-w-page px-5 py-5 sm:px-8 sm:py-6">
+          <p className="max-w-3xl font-serif text-xl font-semibold leading-snug tracking-tight text-navy-900 sm:text-2xl">
+            Higher freight rates are showing up in some lanes. Financing can help cover equipment, repairs,
+            fuel, or insurance gaps so you can plan around downtime.
+          </p>
+        </div>
+      </section>
+    </>
   );
 }
