@@ -60,14 +60,6 @@ export function Industries() {
           </article>
         </div>
 
-        <div className="mt-10 flex flex-col items-start justify-between gap-4 rounded-xl border border-sand-200 bg-sand-50 px-6 py-5 sm:flex-row sm:items-center">
-          <p className="max-w-xl text-base leading-relaxed text-navy-900">
-            Have a job to mobilize or a unit to put back on the road? Start with the form.
-          </p>
-          <a href="#get-funding" className="btn-primary shrink-0">
-            Check Your Options
-          </a>
-        </div>
       </div>
     </section>
   );

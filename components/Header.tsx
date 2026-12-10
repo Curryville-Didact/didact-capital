@@ -6,9 +6,7 @@ import { Logo } from "@/components/Logo";
 const links = [
   { href: "/#how-it-works", label: "How It Works" },
   { href: "/#industries", label: "Industries" },
-  { href: "/#get-funding", label: "Get Funding" },
   { href: "/apply", label: "Apply" },
-  { href: "/check-my-offer", label: "Check My Offer" },
   { href: "/blog", label: "Blog" },
 ];
 
@@ -50,9 +48,6 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <a href="/#get-funding" className="btn-primary px-3 py-2 text-sm sm:px-4">
-            Check Your Options
-          </a>
           <button
             type="button"
             className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-sand-300 text-navy-900 md:hidden"

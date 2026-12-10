@@ -4,7 +4,7 @@ import { contactEmail } from "@/lib/contact";
 export function Footer() {
   return (
     <footer className="bg-navy-950 text-sand-100">
-      <div className="mx-auto max-w-page px-5 pb-28 pt-14 sm:px-8 md:py-16">
+      <div className="mx-auto max-w-page px-5 py-14 sm:px-8 md:py-16">
         <div className="grid gap-10 lg:grid-cols-[minmax(0,1.4fr)_minmax(14rem,0.6fr)]">
           <div>
             <Logo tone="light" />
@@ -43,9 +43,6 @@ export function Footer() {
         <div className="mt-4 flex flex-col gap-3 text-sm text-sand-300 sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} Didact Capital</p>
           <nav aria-label="Footer" className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-6 sm:gap-y-2">
-            <a href="/#get-funding" className="font-semibold text-sand-100 hover:text-white">
-              Check your funding options
-            </a>
             <a href="/privacy" className="font-semibold text-sand-100 hover:text-white">
               Privacy Policy
             </a>

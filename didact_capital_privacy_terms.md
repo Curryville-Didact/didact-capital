@@ -78,7 +78,7 @@ Didact Capital is a matching and introduction service. We connect business owner
 
 ## 2. No Guarantees
 
-We do not guarantee approval, funding, pricing, terms, or timelines. Any approval, rate, fee, or repayment schedule is determined solely by the capital provider you choose to work with. Our website offers a calculator that converts figures you enter into an estimated annualized cost for illustration only. That estimate is not an APR under federal or state law, is not a disclosure required by any law, and is not an offer or quote. Any disclosure a funder is required to give you will come from that funder.
+We do not guarantee approval, funding, pricing, terms, or timelines. Any approval, rate, fee, or repayment schedule is determined solely by the capital provider you choose to work with. We do not publish an APR, factor rate, or any conversion of a factor rate to APR.
 
 ## 3. Your Approval Controls Sharing
 
