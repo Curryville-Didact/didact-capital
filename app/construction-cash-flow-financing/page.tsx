@@ -2,10 +2,43 @@ import type { Metadata } from "next";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 
+const faqs = [
+  {
+    question: "How fast can working capital fund?",
+    answer:
+      "Didact reviews the request and looks for a fit. How soon any money arrives depends on the capital provider and how complete the file is. We do not guarantee a funding timeline.",
+  },
+  {
+    question: "Does retainage count against me?",
+    answer:
+      "Retainage is money you have earned and still cannot spend. Reviewers treat it as held, not as cash in the account. A large retainage balance does not by itself end a request, and it does not count as funds you already have. Say how much is outstanding and whether those jobs are near closeout.",
+  },
+  {
+    question: "What do lenders look at for contractors?",
+    answer:
+      "A provider typically looks at time in business, recent business bank statements, the type of work, and whether the money is for payroll, materials, mobilization, or equipment. Credit can be part of the file. Approval, the amount, and the cost are the provider’s decision.",
+  },
+  {
+    question: "Can this cover payroll while a draw is still open?",
+    answer:
+      "Payroll between draws is a common reason contractors ask. Materials on a billed job are too. The provider sets the permitted use. A pay app that was never going to be approved is a different problem from a draw that is simply late.",
+  },
+];
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((item) => ({
+    "@type": "Question",
+    name: item.question,
+    acceptedAnswer: { "@type": "Answer", text: item.answer },
+  })),
+};
+
 export const metadata: Metadata = {
   title: "Construction Cash Flow Financing for Contractors | Didact Capital",
   description:
-    "How contractors and subcontractors cover retainage, slow draws, materials, and payroll while a pay app is still open. What reviewers actually look at.",
+    "Contractors and subcontractors: retainage, a slipped draw, and payroll due before the money lands. What reviewers look at, plus a short gap estimator.",
 };
 
 export default function ConstructionCashFlowFinancingPage() {
@@ -13,6 +46,7 @@ export default function ConstructionCashFlowFinancingPage() {
     <>
       <Header />
       <main id="main">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
         <section className="bg-navy-900 text-white" aria-labelledby="construction-cash-heading">
           <div className="mx-auto max-w-page px-5 py-16 sm:px-8 sm:py-24">
             <p className="text-sm font-semibold uppercase tracking-[0.16em] text-gold-400">Construction cash flow</p>
@@ -40,6 +74,9 @@ export default function ConstructionCashFlowFinancingPage() {
               </p>
               <p>
                 Cash flow financing, in this setting, is money used to cover that timing. It is not a promise that a job will profit, and it is not a substitute for a pay app that was never going to be approved. It is a way some contractors bridge payroll, materials, or mobilization while a legitimate bill works through someone else’s process. Whether a provider will fund that bridge is their decision.
+              </p>
+              <p>
+                A short version with numbers: a trade bills $40,000. Retainage holds $4,000 until closeout. The rest of the pay app slips a cycle. Payroll this Friday is $12,000, and the supplier bill for material already installed is $9,000. The job is billed. About $21,000 still has to be covered before that draw lands.
               </p>
             </div>
 
@@ -89,16 +126,41 @@ export default function ConstructionCashFlowFinancingPage() {
                 Credit can be part of the file. For many contractors it is read alongside the work and the deposits, not instead of them. There is no score Didact sets, and there is no approval Didact can give. Didact Capital introduces owners to third-party capital providers. The provider decides the amount, the cost, and whether the jobs and the statements support the request. Any disclosure they are required to give you comes from them.
               </p>
               <p>
-                If you want to name the gap before a full application, the estimator asks what kind of business you run, how long it has been operating, whether the pressure is retainage, slow draws, payroll, materials, or something else, and a rough amount. That is a picture of the situation. It is not a quote.
+                If you want to name the gap before a full application, the estimator asks what kind of business you run, how long it has been operating, whether the pressure is retainage, slow draws, payroll, materials, or something else, and a rough amount. That is a picture of the situation. It is not a quote. For how those factors change the dollar range, see{" "}
+                <a href="/how-much-working-capital-do-i-need" className="font-semibold text-navy-800 underline decoration-gold-500/70 underline-offset-4">
+                  how much working capital a business actually needs
+                </a>
+                . If the wait is broker pay, fuel, and repairs instead of draws, see{" "}
+                <a href="/working-capital-for-truckers" className="font-semibold text-navy-800 underline decoration-gold-500/70 underline-offset-4">
+                  working capital for truckers
+                </a>
+                .
               </p>
             </div>
           </div>
         </article>
 
-        <section className="bg-navy-900" aria-labelledby="construction-cash-cta">
+        <section className="bg-sand-50" aria-labelledby="construction-faq-heading">
+          <div className="mx-auto max-w-3xl px-5 py-16 sm:px-8 sm:py-24">
+            <h2 id="construction-faq-heading" className="font-serif text-3xl font-semibold tracking-tight text-navy-900 sm:text-4xl">
+              Questions contractors ask
+            </h2>
+            <dl className="mt-8 divide-y divide-sand-200 border-y border-sand-200">
+              {faqs.map((item) => (
+                <div key={item.question} className="py-6">
+                  <dt className="font-serif text-xl font-semibold text-navy-900">{item.question}</dt>
+                  <dd className="mt-2 text-base leading-relaxed text-ink">{item.answer}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
+
+        <section className="border-t-4 border-gold-400 bg-navy-900" aria-labelledby="construction-cash-cta">
           <div className="mx-auto max-w-page px-5 py-16 sm:px-8 sm:py-20">
-            <h2 id="construction-cash-cta" className="max-w-2xl font-serif text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-              <a href="/calculator" className="underline decoration-gold-400 underline-offset-4 hover:text-gold-100">
+            <p className="text-sm font-semibold uppercase tracking-[0.16em] text-gold-400">Cash flow gap estimator</p>
+            <h2 id="construction-cash-cta" className="mt-3 max-w-2xl font-serif text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+              <a href="/calculator" className="underline decoration-gold-400 decoration-2 underline-offset-4 hover:text-gold-100">
                 Want a quick estimate of your cash flow gap?
               </a>
             </h2>

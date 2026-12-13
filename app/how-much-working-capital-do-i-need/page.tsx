@@ -2,10 +2,43 @@ import type { Metadata } from "next";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 
+const faqs = [
+  {
+    question: "Is there one right dollar amount?",
+    answer:
+      "No. A percentage of revenue describes a cushion, not the week you are in. The useful figure is costs due before the related money arrives, minus cash already in the operating account.",
+  },
+  {
+    question: "Should I count retainage or unpaid settlements as cash I already have?",
+    answer:
+      "No. A settlement that is promised and retainage held until closeout are receivables. Counting them as available is how an estimate comes out too small.",
+  },
+  {
+    question: "How is the trucking gap different from the construction gap?",
+    answer:
+      "Both are a wait. Trucking usually waits on broker or shipper terms while fuel and repairs are due now. Construction usually waits on draws and retainage while payroll and materials are due now. The paperwork and the dollar amount are different even when monthly revenue looks similar.",
+  },
+  {
+    question: "What does the estimator actually do?",
+    answer:
+      "It asks for the type of business, time in business, the main cash-flow pressure, and an amount range. It saves those answers for review. It does not calculate a rate and it does not approve a request.",
+  },
+];
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((item) => ({
+    "@type": "Question",
+    name: item.question,
+    acceptedAnswer: { "@type": "Answer", text: item.answer },
+  })),
+};
+
 export const metadata: Metadata = {
   title: "How Much Working Capital Do I Need? | Didact Capital",
   description:
-    "Why one working-capital number rarely fits every business, and which factors matter for trucking and construction. Then a short estimator for your own gap.",
+    "Why trucking and construction need different working-capital amounts, with a short example and the factors that change the number. Then estimate your own gap.",
 };
 
 export default function HowMuchWorkingCapitalPage() {
@@ -13,6 +46,7 @@ export default function HowMuchWorkingCapitalPage() {
     <>
       <Header />
       <main id="main">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
         <section className="bg-navy-900 text-white" aria-labelledby="how-much-heading">
           <div className="mx-auto max-w-page px-5 py-16 sm:px-8 sm:py-24">
             <p className="text-sm font-semibold uppercase tracking-[0.16em] text-gold-400">Working capital amount</p>
@@ -39,7 +73,7 @@ export default function HowMuchWorkingCapitalPage() {
                 Working capital, in plain terms, is the cash you need to operate between the day a cost is due and the day the related revenue is collected. If customers paid you the morning you incurred the cost, the need would be small. Most construction companies and trucking companies are not paid that way. The amount you need is driven by that delay, by how lumpy the costs are, and by how much cash you already keep in the operating account.
               </p>
               <p>
-                Two businesses with the same revenue can need very different cash if one is paid in seven days and the other in forty-five.
+                Two businesses that each bill about $20,000 in a month can still need different cash. The owner-operator is waiting 30 days on broker pay, with fuel and a repair due this week. The contractor is waiting 45 days on a draw, with 10% of the billing held as retainage, and has payroll and a material bill due first. The revenue is similar. The working capital each one needs this month is not.
               </p>
             </div>
 
@@ -104,26 +138,46 @@ export default function HowMuchWorkingCapitalPage() {
               </p>
             </div>
 
-            <div className="mt-10 rounded-xl border border-sand-200 bg-sand-50 p-6 sm:p-8">
-              <h2 className="font-serif text-2xl font-semibold text-navy-900">
-                <a href="/calculator" className="underline decoration-gold-500/70 underline-offset-4">
-                  Want a quick estimate of your cash flow gap?
-                </a>
-              </h2>
-              <p className="mt-3 text-base leading-relaxed text-mute">
-                Answer a few questions. We’ll review what you shared. This is not an offer and not a guarantee of approval.
-              </p>
-              <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
-                <a href="/calculator" className="btn-primary">
-                  Open the estimator
-                </a>
-                <a href="/apply" className="text-base font-semibold text-navy-800 underline decoration-gold-500/70 underline-offset-4">
-                  Or start the full application
-                </a>
-              </div>
-            </div>
           </div>
         </article>
+
+        <section className="bg-sand-50" aria-labelledby="how-much-faq-heading">
+          <div className="mx-auto max-w-3xl px-5 py-16 sm:px-8 sm:py-24">
+            <h2 id="how-much-faq-heading" className="font-serif text-3xl font-semibold tracking-tight text-navy-900 sm:text-4xl">
+              Questions about the amount
+            </h2>
+            <dl className="mt-8 divide-y divide-sand-200 border-y border-sand-200">
+              {faqs.map((item) => (
+                <div key={item.question} className="py-6">
+                  <dt className="font-serif text-xl font-semibold text-navy-900">{item.question}</dt>
+                  <dd className="mt-2 text-base leading-relaxed text-ink">{item.answer}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
+
+        <section className="border-t-4 border-gold-400 bg-navy-900" aria-labelledby="how-much-cta">
+          <div className="mx-auto max-w-page px-5 py-16 sm:px-8 sm:py-20">
+            <p className="text-sm font-semibold uppercase tracking-[0.16em] text-gold-400">Cash flow gap estimator</p>
+            <h2 id="how-much-cta" className="mt-3 max-w-2xl font-serif text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+              <a href="/calculator" className="underline decoration-gold-400 decoration-2 underline-offset-4 hover:text-gold-100">
+                Want a quick estimate of your cash flow gap?
+              </a>
+            </h2>
+            <p className="mt-4 max-w-2xl text-base leading-relaxed text-sand-100">
+              Answer a few questions. We’ll review what you shared. This is not an offer and not a guarantee of approval.
+            </p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <a href="/calculator" className="btn-primary">
+                Open the estimator
+              </a>
+              <a href="/apply" className="text-base font-semibold text-gold-400 underline decoration-gold-600/60 underline-offset-4 hover:text-gold-100">
+                Or start the full application
+              </a>
+            </div>
+          </div>
+        </section>
       </main>
       <Footer />
     </>
