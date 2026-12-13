@@ -2,10 +2,43 @@ import type { Metadata } from "next";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 
+const faqs = [
+  {
+    question: "Can I get funding just for fuel or a breakdown?",
+    answer:
+      "Fuel and a shop bill are common reasons owners ask, and they are different from buying a truck. Name which one you need. A provider may consider a short-term operating need and not an equipment purchase, or the reverse. Didact does not approve the request.",
+  },
+  {
+    question: "How fast does this move?",
+    answer:
+      "Didact reviews what you send and looks for a fit. How soon any money arrives depends on the capital provider and how complete the file is. We do not guarantee a funding timeline.",
+  },
+  {
+    question: "What do lenders look at for repairs?",
+    answer:
+      "A provider typically looks at time in business, recent business bank statements, the MC and DOT numbers, and whether the money is for a repair, fuel, or an equipment down payment. The shop invoice helps explain the use. It does not replace the bank statements. Approval is the provider’s decision.",
+  },
+  {
+    question: "Does this work with a new authority?",
+    answer:
+      "A new authority can ask. The file is thinner because fewer settlements have hit the account, so what the money is for and whether the loads are real matter more. A short time in business does not automatically end a conversation, and it does not guarantee one.",
+  },
+];
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((item) => ({
+    "@type": "Question",
+    name: item.question,
+    acceptedAnswer: { "@type": "Answer", text: item.answer },
+  })),
+};
+
 export const metadata: Metadata = {
   title: "Fuel and Repair Financing for Truckers and Owner-Operators | Didact Capital",
   description:
-    "How owner-operators and small fleets cover fuel, breakdowns, and maintenance that come due before a broker or shipper pays. What reviewers actually look at.",
+    "Fuel, breakdowns, and maintenance due before a broker pays: a numeric example, what reviewers check, and a short estimator for the cash gap.",
 };
 
 export default function FuelAndRepairFinancingPage() {
@@ -13,6 +46,7 @@ export default function FuelAndRepairFinancingPage() {
     <>
       <Header />
       <main id="main">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
         <section className="bg-navy-900 text-white" aria-labelledby="fuel-repair-heading">
           <div className="mx-auto max-w-page px-5 py-16 sm:px-8 sm:py-24">
             <p className="text-sm font-semibold uppercase tracking-[0.16em] text-gold-400">Fuel and repair financing</p>
@@ -117,11 +151,31 @@ export default function FuelAndRepairFinancingPage() {
                 <a href="/how-much-working-capital-do-i-need" className="font-semibold text-navy-800 underline decoration-gold-500/70 underline-offset-4">
                   how much working capital a business actually needs
                 </a>
+                . The same kind of wait on a job site, with draws and retainage instead of broker pay, is covered in{" "}
+                <a href="/construction-cash-flow-financing" className="font-semibold text-navy-800 underline decoration-gold-500/70 underline-offset-4">
+                  construction cash flow financing
+                </a>
                 . The estimator on this site asks for the business type, time in business, whether the pressure is fuel, repairs, or slow pay, and a rough amount. It does not approve anything.
               </p>
             </div>
           </div>
         </article>
+
+        <section className="bg-sand-50" aria-labelledby="fuel-repair-faq-heading">
+          <div className="mx-auto max-w-3xl px-5 py-16 sm:px-8 sm:py-24">
+            <h2 id="fuel-repair-faq-heading" className="font-serif text-3xl font-semibold tracking-tight text-navy-900 sm:text-4xl">
+              Questions about fuel and repairs
+            </h2>
+            <dl className="mt-8 divide-y divide-sand-200 border-y border-sand-200">
+              {faqs.map((item) => (
+                <div key={item.question} className="py-6">
+                  <dt className="font-serif text-xl font-semibold text-navy-900">{item.question}</dt>
+                  <dd className="mt-2 text-base leading-relaxed text-ink">{item.answer}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
 
         <section className="border-t-4 border-gold-400 bg-navy-900" aria-labelledby="fuel-repair-cta">
           <div className="mx-auto max-w-page px-5 py-16 sm:px-8 sm:py-20">
