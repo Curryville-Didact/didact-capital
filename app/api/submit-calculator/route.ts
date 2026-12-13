@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { calculatorSchema } from "@/lib/calculator-schema";
+import { notifyCalculatorLead } from "@/lib/application-email";
 import { clientIp, rateLimit } from "@/lib/rate-limit";
 
 export const runtime = "nodejs";
@@ -73,6 +74,30 @@ export async function POST(request: Request) {
     if (!airtable.ok) {
       console.error("Calculator submission failed", airtable.status);
       return NextResponse.json({ ok: false, message: friendlyError }, { status: 502 });
+    }
+
+    let recordId = "";
+    try {
+      const created = (await airtable.json()) as { records?: Array<{ id?: string }> };
+      recordId = created.records?.[0]?.id ?? "";
+    } catch {
+      recordId = "";
+    }
+    try {
+      await notifyCalculatorLead({
+        name: estimate.name,
+        businessName: estimate.businessName,
+        phone: estimate.phone,
+        email: estimate.email,
+        businessType: estimate.businessType,
+        timeInBusiness: estimate.timeInBusiness,
+        cashFlowGap: estimate.cashFlowGap,
+        estimatedGapAmount: estimate.estimatedGapAmount,
+        license: estimate.license,
+        recordId,
+      });
+    } catch (error) {
+      console.error("Calculator email was not sent", error instanceof Error ? error.name : "Error");
     }
   } catch (error) {
     console.error("Calculator submission error", error instanceof Error ? error.name : "Error");

@@ -48,6 +48,55 @@ export async function notifyNewApplication(input: {
   }
 }
 
+export async function notifyCalculatorLead(input: {
+  name: string;
+  businessName: string;
+  phone: string;
+  email: string;
+  businessType: string;
+  timeInBusiness: string;
+  cashFlowGap: string;
+  estimatedGapAmount: string;
+  license: string;
+  recordId?: string;
+}) {
+  const apiKey = process.env.RESEND_API_KEY?.trim();
+  const from = process.env.RESEND_FROM_EMAIL?.trim();
+  if (!apiKey || !from) {
+    console.error("Calculator email is not configured.");
+    return { data: null, error: "Calculator email is not configured." };
+  }
+
+  const lines = [
+    `Name: ${input.name}`,
+    `Business Name: ${input.businessName}`,
+    `Phone: ${input.phone}`,
+    `Email: ${input.email}`,
+    `Business Type: ${input.businessType}`,
+    `Time in Business: ${input.timeInBusiness}`,
+    `Main Cash Flow Pain: ${input.cashFlowGap}`,
+    `Estimated Gap Amount: ${input.estimatedGapAmount}`,
+    `MC/DOT or License: ${input.license.trim() || "Not provided"}`,
+    "Added to Didact Capital Leads",
+  ];
+  const recordLink = airtableRecordLink(input.recordId);
+  if (recordLink) lines.push(`Airtable record: ${recordLink}`);
+
+  try {
+    const result = await new Resend(apiKey).emails.send({
+      from,
+      to: "curry@didactcapital.fund",
+      subject: `New Cash Flow Gap Estimator Lead – ${input.businessName}`,
+      text: lines.join("\n"),
+    });
+    if (result.error) console.error("Calculator email was not sent");
+    return { data: result.data ?? null, error: result.error ?? null };
+  } catch (error) {
+    console.error("Calculator email was not sent", error instanceof Error ? error.name : "Error");
+    return { data: null, error: error instanceof Error ? error.name : "Error" };
+  }
+}
+
 function airtableRecordLink(recordId?: string) {
   const baseId = process.env.AIRTABLE_BASE_ID?.trim();
   if (!baseId) return "";
