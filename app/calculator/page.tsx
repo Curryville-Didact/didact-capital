@@ -5,7 +5,8 @@ import { Header } from "@/components/Header";
 
 export const metadata: Metadata = {
   title: "Cash Flow Gap Estimator | Didact Capital",
-  description: "Share the cash flow gap and the amount range. Didact Capital reviews it as a matching service.",
+  description:
+    "Enter monthly costs and how long you wait to get paid. See an estimated cash-flow gap, then leave contact details if you want a follow-up.",
 };
 
 export default function CalculatorPage() {
@@ -23,8 +24,8 @@ export default function CalculatorPage() {
               Tell us where the cash gap is
             </h1>
             <p className="mt-4 max-w-2xl text-lg leading-relaxed text-sand-100">
-              A short estimate for owner-operators and contractors. It is not an application and it does not guarantee
-              an offer.
+              Enter a few numbers and see an estimated gap before you share contact details. It is not an application and
+              it does not guarantee an offer.
             </p>
           </div>
         </section>

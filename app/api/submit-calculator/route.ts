@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { calculatorSchema } from "@/lib/calculator-schema";
+import { calculatorSchema, estimateGap, formatDollars, parseMoney } from "@/lib/calculator-schema";
 import { notifyCalculatorLead } from "@/lib/application-email";
 import { clientIp, rateLimit } from "@/lib/rate-limit";
 
@@ -41,20 +41,39 @@ export async function POST(request: Request) {
   }
 
   const estimate = parsed.data;
+  const monthlyCosts = parseMoney(estimate.monthlyCosts) ?? 0;
+  const coveredAmount = parseMoney(estimate.coveredAmount) ?? 0;
+  const gap = estimateGap({
+    monthlyCosts,
+    daysToGetPaid: estimate.daysToGetPaid,
+    coveredAmount,
+  });
+  if (!gap) {
+    return NextResponse.json({ ok: false, message: "Check the highlighted fields." }, { status: 400 });
+  }
+  const range = `${formatDollars(gap.low)} – ${formatDollars(gap.high)}`;
+  const daysNote = estimate.daysToGetPaid === "60+" ? "60+ counted as 60 days" : `${gap.days} days`;
+  const estimateDetail = [
+    `Monthly deposits: ${formatDollars(parseMoney(estimate.monthlyDeposits) ?? 0)}`,
+    `Days to get paid: ${daysNote}`,
+    `Monthly costs due early: ${formatDollars(monthlyCosts)}`,
+    `Covered by cash or credit: ${formatDollars(coveredAmount)}`,
+    `Estimated gap: ${range}`,
+  ].join("\n");
   const fields: Record<string, string> = {
     "Lead Source": "Calculator",
     Source: "Calculator",
     "Business Type": estimate.businessType,
     "Time in Business": estimate.timeInBusiness,
     "Main Cash Flow Pain": estimate.cashFlowGap,
-    "Estimated Gap Amount": estimate.estimatedGapAmount,
+    "Estimated Gap Amount": gap.bucket,
     Name: estimate.name,
     "Full Name": estimate.name,
     "Business Name": estimate.businessName,
     Phone: estimate.phone,
     Email: estimate.email,
     Status: "New",
-    Notes: "Submitted via Cash Flow Gap Estimator",
+    Notes: `Submitted via Cash Flow Gap Estimator\n${estimateDetail}`,
   };
   if (estimate.license) fields["MC/DOT or License"] = estimate.license;
 
@@ -92,8 +111,9 @@ export async function POST(request: Request) {
         businessType: estimate.businessType,
         timeInBusiness: estimate.timeInBusiness,
         cashFlowGap: estimate.cashFlowGap,
-        estimatedGapAmount: estimate.estimatedGapAmount,
+        estimatedGapAmount: gap.bucket,
         license: estimate.license,
+        estimateDetail,
         recordId,
       });
     } catch (error) {

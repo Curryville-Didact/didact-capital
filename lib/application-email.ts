@@ -59,6 +59,7 @@ export async function notifyCalculatorLead(input: {
   estimatedGapAmount: string;
   license: string;
   recordId?: string;
+  estimateDetail?: string;
 }) {
   const apiKey = process.env.RESEND_API_KEY?.trim();
   const from = process.env.RESEND_FROM_EMAIL?.trim();
@@ -76,6 +77,7 @@ export async function notifyCalculatorLead(input: {
     `Time in Business: ${input.timeInBusiness}`,
     `Main Cash Flow Pain: ${input.cashFlowGap}`,
     `Estimated Gap Amount: ${input.estimatedGapAmount}`,
+    ...(input.estimateDetail ? [input.estimateDetail] : []),
     `MC/DOT or License: ${input.license.trim() || "Not provided"}`,
     "Added to Didact Capital Leads",
   ];
