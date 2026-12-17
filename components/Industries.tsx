@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 export function Industries() {
   return (
     <section id="industries" className="scroll-mt-24 bg-white" aria-labelledby="industries-heading">
@@ -22,6 +24,15 @@ export function Industries() {
               <ConstructionMark />
               <h3 className="font-serif text-2xl font-semibold">Construction</h3>
             </div>
+            <div className="relative aspect-[16/9] bg-navy-950">
+              <Image
+                src="/images/construction-night.jpg"
+                alt="Construction crew and excavator working on a job site at night"
+                fill
+                sizes="(min-width: 1024px) 50vw, 100vw"
+                className="object-cover"
+              />
+            </div>
             <div className="px-6 py-6">
               <p className="text-base leading-relaxed text-mute">
                 General contractors, specialty trades, and equipment-heavy operators who need capital
@@ -43,6 +54,15 @@ export function Industries() {
               <div className="flex items-center gap-4 border-b border-sand-200 bg-navy-900 px-6 py-5 text-white">
                 <FleetMark />
                 <h3 className="font-serif text-2xl font-semibold">Trucking &amp; Fleet</h3>
+              </div>
+              <div className="relative aspect-[16/9] bg-navy-950">
+                <Image
+                  src="/images/fleet-night.jpg"
+                  alt="Small fleet of modern semi trucks parked in a yard at night"
+                  fill
+                  sizes="(min-width: 1024px) 50vw, 100vw"
+                  className="object-cover"
+                />
               </div>
               <div className="px-6 py-6">
                 <p className="text-base leading-relaxed text-mute">

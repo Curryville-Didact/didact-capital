@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 
@@ -61,6 +62,16 @@ export default function ConstructionCashFlowFinancingPage() {
             </p>
           </div>
         </section>
+
+        <div className="relative h-56 bg-navy-950 sm:h-72">
+          <Image
+            src="/images/construction-night.jpg"
+            alt="Construction crew and excavator working on a job site at night"
+            fill
+            sizes="100vw"
+            className="object-cover object-center"
+          />
+        </div>
 
         <article className="bg-white">
           <div className="mx-auto max-w-3xl px-5 py-16 sm:px-8 sm:py-24">

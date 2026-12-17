@@ -1,4 +1,5 @@
 import { LeadForm } from "@/components/LeadForm";
+import Image from "next/image";
 
 const gridStyle = {
   backgroundImage:
@@ -24,13 +25,22 @@ export function Hero() {
             className="relative overflow-hidden bg-navy-900 text-white md:bg-transparent lg:overflow-visible"
             aria-labelledby="hero-heading"
           >
+            <Image
+              src="/images/flatbed-night.jpg"
+              alt="Modern flatbed semi truck hauling steel beams on a highway at night"
+              fill
+              priority
+              sizes="(min-width: 1024px) 55vw, 100vw"
+              className="object-cover object-[center_40%]"
+            />
+            <div aria-hidden="true" className="absolute inset-0 bg-navy-900/80" />
             <div aria-hidden="true" className="pointer-events-none absolute inset-0 md:hidden" style={gridStyle} />
             <div
               aria-hidden="true"
               className="pointer-events-none absolute -right-16 top-0 h-72 w-72 rounded-full bg-gold-500/15 blur-3xl md:hidden"
             />
 
-            <div className="relative max-w-xl px-5 pb-12 pt-9 sm:px-8 sm:pb-16 sm:pt-12 md:pb-0 lg:px-0 lg:pb-0 lg:pt-4">
+            <div className="relative z-10 max-w-xl px-5 pb-12 pt-9 sm:px-8 sm:pb-16 sm:pt-12 md:pb-0 lg:px-0 lg:pb-0 lg:pt-4">
               <p className="text-sm font-semibold uppercase tracking-[0.16em] text-gold-400">
                 Working capital matching
               </p>
