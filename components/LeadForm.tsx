@@ -82,7 +82,7 @@ export function LeadForm() {
 
   return (
     <div id="get-funding" className="scroll-mt-24">
-      <div className="rounded-xl bg-white p-5 text-ink shadow-card sm:p-7">
+      <div className="rounded-xl border border-white/25 bg-white/10 p-5 text-white shadow-none backdrop-blur-md sm:p-7">
         <div className="mb-5 h-1 w-12 rounded-full bg-gold-500" aria-hidden="true" />
         <div aria-live="polite" aria-atomic="true">
           {submitted ? (
@@ -90,18 +90,18 @@ export function LeadForm() {
               <h2
                 ref={successRef}
                 tabIndex={-1}
-                className="font-serif text-3xl font-semibold tracking-tight text-navy-900 outline-none"
+                className="font-serif text-3xl font-semibold tracking-tight text-white outline-none"
               >
                 Thanks — we&apos;ll be in touch within 24 hours.
               </h2>
               <a href="/apply" className="btn-primary mt-6">
                 Continue application
               </a>
-              <p className="mt-3 text-base leading-relaxed text-mute">
+              <p className="mt-3 text-base leading-relaxed text-white">
                 You can also reach us directly at{" "}
                 <a
                   href={`mailto:${contactEmail}`}
-                  className="font-semibold text-navy-800 underline decoration-gold-500/70 underline-offset-4 hover:text-navy-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-500"
+                  className="font-semibold text-white underline decoration-gold-400/80 underline-offset-4 hover:text-gold-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-400"
                 >
                   {contactEmail}
                 </a>
@@ -112,10 +112,10 @@ export function LeadForm() {
         </div>
         {submitted ? null : (
           <>
-            <h2 className="font-serif text-2xl font-semibold tracking-tight text-navy-900 sm:text-[1.7rem]">
+            <h2 className="font-serif text-2xl font-semibold tracking-tight text-white sm:text-[1.7rem]">
               See what you may qualify for
             </h2>
-            <p className="mt-2 text-sm leading-relaxed text-mute">
+            <p className="mt-2 text-sm leading-relaxed text-white">
               Tell us about the business and what the funds are for. All fields are required.
             </p>
 
@@ -244,15 +244,19 @@ export function LeadForm() {
               </div>
 
               {formError ? (
-                <p className="mt-4 text-sm text-red-700" role="alert">
+                <p className="mt-4 text-sm text-red-200" role="alert">
                   {formError}
                 </p>
               ) : null}
 
-              <button type="submit" className="btn-navy mt-5" disabled={isSubmitting}>
+              <button
+                type="submit"
+                className="btn-primary mt-5 w-full disabled:cursor-not-allowed disabled:opacity-60"
+                disabled={isSubmitting}
+              >
                 {isSubmitting ? "Sending…" : "See My Funding Options"}
               </button>
-              <p className="mt-3 text-sm leading-relaxed text-mute">
+              <p className="mt-3 text-sm leading-relaxed text-white">
                 We never share your information with lenders until you approve.
               </p>
             </form>
@@ -276,12 +280,12 @@ function Field({
 }) {
   return (
     <div>
-      <label htmlFor={id} className="block text-sm font-semibold text-navy-900">
+      <label htmlFor={id} className="block text-sm font-semibold text-white">
         {label}
       </label>
       {children}
       {error ? (
-        <p id={`${id}-error`} className="mt-1.5 text-sm text-red-700">
+        <p id={`${id}-error`} className="mt-1.5 text-sm text-red-200">
           {error}
         </p>
       ) : null}
