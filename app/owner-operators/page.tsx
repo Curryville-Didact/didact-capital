@@ -9,12 +9,41 @@ export const metadata: Metadata = {
     "A matching introduction for owner-operators comparing equipment financing and working capital. Financing is subject to funder approval.",
 };
 
+const comparisonRows = [
+  {
+    label: "What it’s for",
+    equipment: "Buying a truck or trailer, a down payment, or an upgrade",
+    workingCapital: "Fuel, repairs, insurance, permits, or paying a driver",
+  },
+  {
+    label: "What gets reviewed",
+    equipment: "The unit itself (year, mileage, condition, price) plus your business",
+    workingCapital: "Your bank deposits and cash flow over recent months",
+  },
+  {
+    label: "How it’s tied",
+    equipment: "Tied to the equipment, which usually secures it",
+    workingCapital: "Not tied to a specific unit",
+  },
+  {
+    label: "Fits when",
+    equipment: "You’re adding or replacing a unit",
+    workingCapital: "The truck is fine but cash is short between loads",
+  },
+  {
+    label: "Who sets the terms",
+    equipment: "The provider decides structure, amount, and cost",
+    workingCapital: "The provider decides amount, term, and cost",
+  },
+];
+
 const lenderCriteria = [
-  "Time in business",
-  "Recent business bank statements",
-  "MC/DOT number if applicable",
-  "How the funds will be used",
-  "Overall cash-flow picture",
+  "Time in business: how long you’ve been operating, and under whose authority",
+  "Recent business bank statements: what comes in, what goes out, and how steady it is",
+  "MC/DOT number: if you have one",
+  "What the money is for: a specific unit, a repair, a renewal",
+  "Your overall cash-flow picture: current payments and how much room is left",
+  "For equipment: the unit’s year, mileage, and price",
 ];
 
 export default function OwnerOperatorsPage() {
@@ -29,27 +58,15 @@ export default function OwnerOperatorsPage() {
               id="owner-operators-heading"
               className="mt-4 max-w-3xl font-serif text-[2rem] font-semibold leading-[1.15] tracking-tight text-white sm:text-5xl"
             >
-              Owner-operators and stronger freight rates
+              Money for the truck, and money to keep it moving.
             </h1>
             <p className="mt-5 max-w-2xl text-lg leading-relaxed text-sand-100 sm:text-xl">
-              Freight rates have firmed in some lanes as capacity tightens. Financing can help cover equipment, repairs,
-              fuel, or insurance gaps so you can plan around downtime.
+              You know your cost per mile better than most loan officers ever will. You also know where the gaps hit: a
+              repair bill before a load pays, fuel on the card while broker pay is still out, an insurance renewal during
+              a slow week. Didact Capital matches owner-operators with financing options for those moments. We don’t lend
+              money or make approval decisions. We help you figure out which kind of financing fits, then introduce you
+              to providers who work with trucking.
             </p>
-          </div>
-        </section>
-
-        <section className="bg-sand-50" aria-labelledby="owner-operators-intro-heading">
-          <div className="mx-auto max-w-page px-5 py-16 sm:px-8 sm:py-24">
-            <div className="max-w-3xl">
-              <h2 id="owner-operators-intro-heading" className="font-serif text-3xl font-semibold tracking-tight text-navy-900 sm:text-4xl">
-                A matching service, not a lender
-              </h2>
-              <p className="mt-4 text-lg leading-relaxed text-mute">
-                Didact Capital introduces owner-operators to third-party capital providers. We do not lend the money, set
-                the price, or decide the approval. A funder or lender reviews your numbers and decides whether an option
-                is available.
-              </p>
-            </div>
           </div>
         </section>
 
@@ -59,28 +76,33 @@ export default function OwnerOperatorsPage() {
               <h2 id="equipment-vs-capital-heading" className="font-serif text-3xl font-semibold tracking-tight text-navy-900 sm:text-4xl">
                 Equipment financing vs. working capital
               </h2>
-              <p className="mt-4 text-lg leading-relaxed text-mute">
-                These are different requests. Neither one is a rate promise, and neither one means a provider will
-                approve the file.
-              </p>
             </div>
-            <div className="mt-10 grid gap-5 lg:grid-cols-2">
-              <article className="rounded-xl border border-sand-200 bg-white p-6">
-                <h3 className="font-serif text-2xl font-semibold text-navy-900">Equipment leasing or financing</h3>
-                <p className="mt-3 text-base leading-relaxed text-mute">
-                  Used when the request is a truck or trailer down payment or an upgrade. The equipment is part of what
-                  the provider reviews. The provider decides the structure, the amount, and whether the unit fits their
-                  program.
-                </p>
-              </article>
-              <article className="rounded-xl border border-sand-200 bg-white p-6">
-                <h3 className="font-serif text-2xl font-semibold text-navy-900">Short-term working capital</h3>
-                <p className="mt-3 text-base leading-relaxed text-mute">
-                  Used for operating gaps such as fuel, repairs, and insurance. It is cash for those costs, not a quote
-                  on a truck. The provider decides the amount, the term, and the cost.
-                </p>
-              </article>
+            <div className="mt-10 overflow-x-auto">
+              <table className="w-full min-w-[40rem] border-collapse text-left text-base">
+                <thead>
+                  <tr className="border-b border-sand-200">
+                    <th className="w-[18%] py-3 pr-4" />
+                    <th className="w-[41%] py-3 pr-4 font-serif text-xl font-semibold text-navy-900">Equipment financing</th>
+                    <th className="w-[41%] py-3 font-serif text-xl font-semibold text-navy-900">Working capital</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {comparisonRows.map((row) => (
+                    <tr key={row.label} className="border-b border-sand-200 align-top">
+                      <th scope="row" className="py-4 pr-4 text-sm font-semibold text-navy-900">
+                        {row.label}
+                      </th>
+                      <td className="py-4 pr-4 leading-relaxed text-mute">{row.equipment}</td>
+                      <td className="py-4 leading-relaxed text-mute">{row.workingCapital}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </div>
+            <p className="mt-6 max-w-3xl text-lg leading-relaxed text-navy-900">
+              If the money buys the truck, look at equipment financing. If the money keeps the truck running, look at
+              working capital.
+            </p>
           </div>
         </section>
 
@@ -97,8 +119,7 @@ export default function OwnerOperatorsPage() {
                 What lenders typically look at
               </h2>
               <p className="mt-4 text-lg leading-relaxed text-mute">
-                A provider’s review is their own. These are the items they commonly ask for. They do not guarantee an
-                offer.
+                Every provider has its own rules, but most start with the same handful of things:
               </p>
             </div>
             <ul className="mt-8 max-w-2xl space-y-3 text-base font-semibold text-navy-900">
@@ -109,20 +130,33 @@ export default function OwnerOperatorsPage() {
                 </li>
               ))}
             </ul>
+            <p className="mt-6 max-w-2xl text-base leading-relaxed text-mute">
+              Having these ready makes the first conversation shorter and more useful. A provider’s review is its own
+              and does not guarantee an offer.
+            </p>
           </div>
         </section>
 
         <section className="bg-navy-900" aria-labelledby="owner-operators-cta-heading">
           <div className="mx-auto max-w-page px-5 py-16 sm:px-8 sm:py-20">
             <h2 id="owner-operators-cta-heading" className="max-w-2xl font-serif text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-              See what financing options fit your numbers.{" "}
-              <a href="/apply" className="underline decoration-gold-400 underline-offset-4 hover:text-gold-100">
-                Start with the application.
-              </a>
+              Know your number before you talk to anyone.
             </h2>
-            <a href="/apply" className="btn-primary mt-8">
-              Start with the application
-            </a>
+            <p className="mt-4 max-w-2xl text-base leading-relaxed text-sand-100">
+              The Cash Flow Gap Estimator shows roughly how much you’d need to cover the gap. When you’re ready, the
+              application picks it up from there.
+            </p>
+            <div className="mt-8 flex flex-col items-start gap-3 sm:flex-row sm:items-center">
+              <a href="/calculator" className="btn-primary">
+                Estimate your gap
+              </a>
+              <a
+                href="/apply"
+                className="text-base font-semibold text-gold-400 underline decoration-gold-600/60 underline-offset-4 hover:text-gold-100"
+              >
+                Start the application
+              </a>
+            </div>
             <p className="mt-6 max-w-2xl text-sm leading-relaxed text-sand-200">
               Financing subject to funder or lender approval. Didact Capital is a matching service, not a lender. Terms
               vary.

@@ -46,33 +46,41 @@ export function Industries() {
               </div>
               <div className="px-6 py-6">
                 <p className="text-base leading-relaxed text-mute">
-                  Freight rates have firmed in some lanes as capacity tightens. Financing can help cover
-                  equipment, repairs, fuel, or insurance gaps so you can plan around downtime.
+                  You run on thin margins and long waits. Fuel goes on the card today. The shop wants paid before the
+                  truck rolls. Insurance renews whether freight is moving or not, and broker pay can take weeks.
+                  Financing can cover the space between what you’ve earned and what you’ve been paid.
                 </p>
-                <ul className="mt-5 space-y-2 text-sm font-semibold text-navy-900">
-                  <li>Owner-operators</li>
+                <h4 className="mt-5 text-sm font-semibold text-navy-900">Who it’s for</h4>
+                <ul className="mt-2 space-y-2 text-sm font-semibold text-navy-900">
+                  <li>Owner-operators running under their own authority</li>
                   <li>Small and mid-size fleets</li>
-                  <li>Equipment financing or working capital</li>
+                  <li>Equipment financing or working capital, depending on what the money is for</li>
                 </ul>
-                <p className="mt-5 text-sm leading-relaxed text-mute">
-                  Common uses include: Truck or trailer down payments and upgrades, repairs to keep units
-                  running, fuel, and insurance gaps.
-                </p>
-                <p className="mt-5 text-sm leading-relaxed text-mute">
-                  Have a unit to put back on the road or an upgrade you’re planning? Start with the
-                  application.
-                </p>
+                <h4 className="mt-5 text-sm font-semibold text-navy-900">Common uses</h4>
+                <ul className="mt-2 space-y-2 text-sm leading-relaxed text-mute">
+                  <li>Down payment on a truck or trailer</li>
+                  <li>Repairs that get a unit back on the road</li>
+                  <li>Fuel while you wait on broker or shipper pay</li>
+                  <li>Insurance renewals and down payments</li>
+                  <li>Tires, brakes, and other upkeep</li>
+                  <li>Permits, plates, and registration</li>
+                </ul>
               </div>
             </article>
             <p className="mt-3 text-sm leading-relaxed text-mute">
-              See what financing options fit a stronger rate environment.{" "}
+              Got a unit sitting, or an upgrade on the list? Run your numbers first, then decide.
+            </p>
+            <div className="mt-3 flex flex-col items-start gap-3 sm:flex-row sm:items-center">
+              <a href="/calculator" className="btn-primary">
+                Estimate your gap
+              </a>
               <a
                 href="/apply"
-                className="font-semibold text-navy-900 underline decoration-gold-600/60 underline-offset-4 hover:text-gold-700"
+                className="text-sm font-semibold text-navy-900 underline decoration-gold-600/60 underline-offset-4 hover:text-gold-700"
               >
-                Start with the application.
+                Or start the application
               </a>
-            </p>
+            </div>
             <p className="mt-3 text-sm leading-relaxed text-mute">
               Financing subject to funder or lender approval. Didact Capital is a matching service, not a
               lender. Terms vary.

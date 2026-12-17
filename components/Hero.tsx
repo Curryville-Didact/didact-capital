@@ -38,11 +38,12 @@ export function Hero() {
                 id="hero-heading"
                 className="mt-4 font-serif text-[2rem] font-semibold leading-[1.15] tracking-tight text-white sm:text-5xl lg:text-[3.15rem]"
               >
-                Working Capital for Contractors and Fleet Owners When Cash Is Tight
+                The bills don’t wait for the check to clear.
               </h1>
               <p className="mt-5 max-w-xl text-lg leading-relaxed text-sand-100 sm:text-xl">
-                Fast, flexible funding for equipment, payroll, materials, and job mobilization. We match
-                you with the right lender — no generic applications.
+                Didact Capital matches owner-operators, small fleets, and contractors with working-capital and
+                equipment financing options for repairs, fuel, insurance, payroll, materials, and the next unit. One
+                application, read by people who know how this business runs.
               </p>
 
               <ul className="mt-6 flex flex-wrap gap-2" aria-label="Industries we focus on">
@@ -56,12 +57,21 @@ export function Hero() {
                 ))}
               </ul>
 
-              <div className="mt-8 flex flex-col items-start gap-3">
-                <a href="#get-funding" className="btn-primary">
-                  Check Your Options
+              <div className="mt-8 flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap">
+                <a href="/calculator" className="btn-primary">
+                  Estimate your cash-flow gap
                 </a>
-                <p className="text-sm text-sand-200">Most owners hear back within 24 hours</p>
+                <a
+                  href="/apply"
+                  className="inline-flex items-center justify-center rounded-md border border-white/30 px-5 py-3 text-base font-semibold text-white transition hover:border-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-400"
+                >
+                  Start the application
+                </a>
               </div>
+              <p className="mt-4 max-w-xl text-sm leading-relaxed text-sand-200">
+                Financing subject to funder or lender approval. Didact Capital is a matching service, not a lender.
+                Terms vary.
+              </p>
             </div>
             <div className="h-px bg-gold-500/80 md:hidden" aria-hidden="true" />
           </section>
@@ -77,8 +87,8 @@ export function Hero() {
       <section aria-label="Rate environment" className="border-b border-sand-200 bg-sand-50">
         <div className="mx-auto max-w-page px-5 py-5 sm:px-8 sm:py-6">
           <p className="max-w-3xl font-serif text-xl font-semibold leading-snug tracking-tight text-navy-900 sm:text-2xl">
-            Higher freight rates are showing up in some lanes. Financing can help cover equipment, repairs,
-            fuel, or insurance gaps so you can plan around downtime.
+            Rates are firming in some lanes. That helps, but it won’t fix a blown turbo or an insurance renewal due
+            this week. Financing can cover the gap so you plan around downtime instead of reacting to it.
           </p>
         </div>
       </section>
