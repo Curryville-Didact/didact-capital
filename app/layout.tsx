@@ -15,6 +15,8 @@ const serif = Source_Serif_4({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://didactcapital.fund"),
+  alternates: { canonical: "./" },
   title: "Didact Capital | Working Capital for Contractors and Fleets",
   description:
     "Working capital for contractors and fleet owners when cash is tight. Didact Capital matches your business with a lender for equipment, payroll, materials, and job mobilization.",

@@ -5,6 +5,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
+      disallow: ["/api/", "/r/"],
     },
     sitemap: "https://didactcapital.fund/sitemap.xml",
   };
