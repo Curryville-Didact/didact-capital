@@ -12,7 +12,7 @@ const gridStyle = {
 export function Hero() {
   return (
     <>
-      <div className="relative overflow-hidden text-white">
+      <div className="relative z-0 -mt-[5.5rem] overflow-hidden pt-[5.5rem] text-white sm:-mt-[6.5rem] sm:pt-[6.5rem]">
         <Image
           src="/images/flatbed-night.jpg"
           alt="Modern flatbed semi truck hauling steel beams on a highway at night"
